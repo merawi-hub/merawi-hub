@@ -73,7 +73,7 @@
         font-size="22" font-weight="700" letter-spacing="4"
         fill="#388BFD" filter="url(#softGlow)" opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.50;0.55;0.72;0.77;1" dur="12s" repeatCount="indefinite"/>
-    BACKEND DEVELOPER
+    MOBILE APP DEVELOPER
   </text>
 
   <text x="480" y="126" text-anchor="middle"
