@@ -83,12 +83,12 @@ I am **Merawi Ayele**, a **Software Engineer** focused on designing and building
       </a>
     </td>
     <td width="25%" align="center">
-      <a href="https://t.me/sibuh0525">
+      <a href="https://t.me/sibuh05">
         <img src="./assets/social/telegram.svg" alt="Telegram" width="100%" />
       </a>
     </td>
     <td width="25%" align="center">
-      <a href="https://instagram.com/sibuh05">
+      <a href="https://instagram.com/merawi_kelemework">
         <img src="./assets/social/instagram.svg" alt="Instagram" width="100%" />
       </a>
     </td>

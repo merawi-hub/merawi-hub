@@ -20,6 +20,5 @@
   <rect x="23" y="29" width="26" height="26" rx="7" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
   <circle cx="36" cy="42" r="6" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
   <circle cx="43.5" cy="34.5" r="1.5" fill="#A78BFA"/>
-  <text x="64" y="39" fill="#E6EDF3" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Instagram</text>
-  <text x="64" y="57" fill="#8B949E" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@sibuh05</text>
+  <text x="64" y="47" fill="#E6EDF3" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Instagram</text>
 </svg>
