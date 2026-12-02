@@ -26,7 +26,27 @@ CYAN = "#00E5FF"
 BLUE = "#388BFD"
 PURPLE = "#A78BFA"
 GREEN = "#39D353"
+RED = "#F85149"
+AMBER = "#F59E0B"
 BAR_GREEN = "#26A641"
+
+STREAK_TIERS = [
+    (365, "Legend 365+", CYAN, 8.0),
+    (180, "Ruby 180+", RED, 7.0),
+    (120, "Gold 120+", AMBER, 6.0),
+    (90, "Amethyst 90+", PURPLE, 5.0),
+    (60, "Sapphire 60+", BLUE, 4.0),
+    (30, "Emerald 30+", GREEN, 3.0),
+    (0, "Starter", CYAN, 2.0),
+]
+
+
+def get_streak_tier(days: int) -> tuple[str, str, float]:
+    """Return (tier_label, hex_color, glow_std) scaling every 30 days."""
+    for threshold, label, color, glow in STREAK_TIERS:
+        if days >= threshold:
+            return label, color, glow
+    return "Starter", CYAN, 2.0
 
 LEVELS = [
     CELL_EMPTY_BG,
@@ -203,23 +223,42 @@ def render_header(metrics: DashboardMetrics) -> list[str]:
         f"{metrics.active_days} active days · {metrics.timezone}"
     )
 
+    tier_name, tier_color, tier_glow = get_streak_tier(metrics.current_streak)
     parts = [
+        '<defs>'
+        f'<filter id="streakGlow" x="-25%" y="-25%" width="150%" height="150%">'
+        f'<feGaussianBlur stdDeviation="{tier_glow:g}" result="blur"/>'
+        '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
+        '</filter>'
+        '</defs>',
         svg_text(32, 52, "GitHub Activity Dashboard", size=22, weight="700"),
         svg_text(32, 74, subtitle, fill=MUTED, size=12),
     ]
 
     kpis = [
-        ("TOTAL (365D)", f"{metrics.total_365:,}", GREEN),
-        ("CURRENT STREAK", f"{metrics.current_streak} days", CYAN),
-        ("LONGEST STREAK", f"{metrics.longest_streak} days", PURPLE),
+        ("TOTAL (365D)", f"{metrics.total_365:,}", GREEN, False),
+        (f"STREAK · {tier_name.upper()}", f"{metrics.current_streak} days", tier_color, True),
+        ("LONGEST STREAK", f"{metrics.longest_streak} days", PURPLE, False),
     ]
-    for idx, (label, value, color) in enumerate(kpis):
+    for idx, (label, value, color, is_glow) in enumerate(kpis):
         kx = 500 + idx * 160
         ky = 30
+        if is_glow:
+            parts.append(
+                f'<rect x="{kx}" y="{ky}" width="148" height="62" rx="8" '
+                f'fill="{PANEL_BG}" stroke="{color}" stroke-width="1.5" '
+                f'filter="url(#streakGlow)">'
+                f'<animate attributeName="stroke-opacity" values="0.55;1;0.55" '
+                f'dur="2.4s" repeatCount="indefinite"/>'
+                f'</rect>'
+            )
+        else:
+            parts.append(
+                f'<rect x="{kx}" y="{ky}" width="148" height="62" rx="8" '
+                f'fill="{PANEL_BG}" stroke="{BORDER}"/>'
+            )
         parts.extend([
-            f'<rect x="{kx}" y="{ky}" width="148" height="62" rx="8" '
-            f'fill="{PANEL_BG}" stroke="{BORDER}"/>',
-            svg_text(kx + 14, ky + 22, label, fill=MUTED, size=10, weight="600"),
+            svg_text(kx + 14, ky + 22, label, fill=color if is_glow else MUTED, size=10, weight="600"),
             svg_text(kx + 14, ky + 48, value, fill=color, size=20, weight="700"),
         ])
 
@@ -331,14 +370,12 @@ def render_monthly_chart(metrics: DashboardMetrics) -> list[str]:
         f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" '
         f'fill="{PANEL_BG}" stroke="{BORDER}"/>',
         svg_text(px + 20, py + 26, "Monthly Contributions", size=14, weight="600"),
-        svg_text(
-            px + pw - 20,
-            py + 26,
-            "Last 12 months",
-            fill=MUTED,
-            size=11,
-            anchor="end",
-        ),
+        f'<circle cx="{px + 275}" cy="{py + 22}" r="4" fill="{GREEN}"/>',
+        svg_text(px + 283, py + 26, "Peak", fill=MUTED, size=10),
+        f'<circle cx="{px + 322}" cy="{py + 22}" r="4" fill="{BLUE}"/>',
+        svg_text(px + 330, py + 26, "Moderate", fill=MUTED, size=10),
+        f'<circle cx="{px + 390}" cy="{py + 22}" r="4" fill="{RED}"/>',
+        svg_text(px + 398, py + 26, "Trough", fill=MUTED, size=10),
     ]
 
     plot_x = px + 44
@@ -379,14 +416,12 @@ def render_monthly_chart(metrics: DashboardMetrics) -> list[str]:
             bar_h = max(4.0, (total / scale_max) * plot_h)
             by = base_y - bar_h
             ratio = total / max_val if max_val > 0 else 0.0
-            if ratio >= 0.75:
+            if ratio >= 0.65:
                 bar_color = GREEN
-            elif ratio >= 0.45:
-                bar_color = BAR_GREEN
             elif ratio >= 0.20:
-                bar_color = "#006D32"
+                bar_color = BLUE
             else:
-                bar_color = "#0E4429"
+                bar_color = RED
             delay = idx * 0.04
             parts.append(
                 f'<rect x="{bx:g}" y="{by:g}" width="{bar_w}" '
@@ -429,13 +464,42 @@ def render_monthly_chart(metrics: DashboardMetrics) -> list[str]:
     return parts
 
 
+def build_smooth_path(
+    points: list[tuple[float, float, date, int]], min_y: float, max_y: float
+) -> str:
+    """Create a smooth clamped cubic Bezier SVG path through (x, y) points."""
+    if len(points) < 2:
+        return ""
+    cmds = [f"M {points[0][0]:.1f},{points[0][1]:.1f}"]
+    for i in range(len(points) - 1):
+        p0 = points[i - 1] if i > 0 else points[i]
+        p1 = points[i]
+        p2 = points[i + 1]
+        p3 = points[i + 2] if i + 2 < len(points) else points[i + 1]
+        c1x = p1[0] + (p2[0] - p0[0]) / 6.0
+        c1y = max(min_y, min(max_y, p1[1] + (p2[1] - p0[1]) / 6.0))
+        c2x = p2[0] - (p3[0] - p1[0]) / 6.0
+        c2y = max(min_y, min(max_y, p2[1] - (p3[1] - p1[1]) / 6.0))
+        cmds.append(
+            f"C {c1x:.1f},{c1y:.1f} {c2x:.1f},{c2y:.1f} "
+            f"{p2[0]:.1f},{p2[1]:.1f}"
+        )
+    return " ".join(cmds)
+
+
 def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
     px, py, pw, ph = 510, 124, 458, 240
     parts = [
         '<defs>'
+        '<linearGradient id="trendStroke" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0%" stop-color="{GREEN}"/>'
+        f'<stop offset="50%" stop-color="{BLUE}"/>'
+        f'<stop offset="100%" stop-color="{RED}"/>'
+        '</linearGradient>'
         '<linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0%" stop-color="{CYAN}" stop-opacity="0.28"/>'
-        f'<stop offset="100%" stop-color="{CYAN}" stop-opacity="0.0"/>'
+        f'<stop offset="0%" stop-color="{GREEN}" stop-opacity="0.32"/>'
+        f'<stop offset="55%" stop-color="{BLUE}" stop-opacity="0.16"/>'
+        f'<stop offset="100%" stop-color="{RED}" stop-opacity="0.02"/>'
         '</linearGradient>'
         '</defs>',
         f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" '
@@ -444,7 +508,7 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
         svg_text(
             px + pw - 20,
             py + 26,
-            f"Weekly totals ({len(metrics.weekly_totals)}w)",
+            f"Weekly momentum ({len(metrics.weekly_totals)}w)",
             fill=MUTED,
             size=11,
             anchor="end",
@@ -488,21 +552,20 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
         points.append((x, y, week_start, total))
 
     if points:
-        poly_coords = " ".join(f"{x:.1f},{y:.1f}" for x, y, _, _ in points)
+        smooth_d = build_smooth_path(points, plot_y, base_y)
         area_path = (
-            f"M {points[0][0]:.1f},{base_y:.1f} "
-            + " ".join(f"L {x:.1f},{y:.1f}" for x, y, _, _ in points)
-            + f" L {points[-1][0]:.1f},{base_y:.1f} Z"
+            f"{smooth_d} "
+            f"L {points[-1][0]:.1f},{base_y:.1f} "
+            f"L {points[0][0]:.1f},{base_y:.1f} Z"
         )
         parts.append(f'<path d="{area_path}" fill="url(#trendFill)"/>')
         parts.append(
-            f'<polyline fill="none" stroke="{CYAN}" stroke-width="2.2" '
-            f'stroke-linejoin="round" stroke-linecap="round" '
-            f'pathLength="1000" stroke-dasharray="1000" '
-            f'stroke-dashoffset="0" points="{poly_coords}">'
+            f'<path d="{smooth_d}" fill="none" stroke="url(#trendStroke)" '
+            f'stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" '
+            f'pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="0">'
             f'<animate attributeName="stroke-dashoffset" from="1000" to="0" '
             f'dur="1.0s" fill="freeze"/>'
-            f'</polyline>'
+            f'</path>'
         )
 
         if max_val > 0:
@@ -510,9 +573,9 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
                 points, key=lambda p: p[3]
             )
             parts.append(
-                f'<circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="4" '
-                f'fill="{CYAN}" stroke="{BACKGROUND}" stroke-width="1.5">'
-                f'<animate attributeName="r" values="4;6.5;4" '
+                f'<circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="4.5" '
+                f'fill="{GREEN}" stroke="{BACKGROUND}" stroke-width="1.5">'
+                f'<animate attributeName="r" values="4.5;7;4.5" '
                 f'dur="2.4s" repeatCount="indefinite"/>'
                 f'</circle>'
             )
@@ -523,7 +586,7 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
                     peak_x + label_dx,
                     max(plot_y + 10, peak_y - 6),
                     f"Peak: {peak_val}/wk ({MONTH_NAMES[peak_week.month - 1]} {peak_week.day})",
-                    fill=CYAN,
+                    fill=GREEN,
                     size=10,
                     weight="600",
                     anchor=label_anchor,

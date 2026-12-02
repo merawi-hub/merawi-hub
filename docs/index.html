@@ -17,6 +17,8 @@
       --cyan: #00e5ff;
       --blue: #388bfd;
       --purple: #a78bfa;
+      --red: #f85149;
+      --amber: #f59e0b;
       --green-0: #0d1117;
       --green-1: #0e4429;
       --green-2: #006d32;
@@ -159,6 +161,74 @@
     .c-purple { color: var(--purple); }
     .c-blue { color: var(--blue); }
 
+    .streak-kpi {
+      --tier-color: var(--cyan);
+      --tier-glow: 14px;
+      border-color: var(--tier-color);
+      box-shadow: 0 0 var(--tier-glow) color-mix(in srgb, var(--tier-color) 35%, transparent);
+      animation: badgeGlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% {
+        box-shadow: 0 0 calc(var(--tier-glow) * 0.7) color-mix(in srgb, var(--tier-color) 28%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 calc(var(--tier-glow) * 1.45) color-mix(in srgb, var(--tier-color) 60%, transparent);
+      }
+    }
+
+    .streak-tier-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: color-mix(in srgb, var(--tier-color) 18%, transparent);
+      color: var(--tier-color);
+      border: 1px solid color-mix(in srgb, var(--tier-color) 45%, transparent);
+    }
+
+    .streak-progress {
+      margin-top: 8px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border-subtle);
+      overflow: hidden;
+    }
+
+    .streak-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--tier-color);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .legend-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dot-color);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -219,14 +289,15 @@
     .bar {
       width: 100%;
       max-width: 26px;
-      border-radius: 4px 4px 0 0;
-      transition: height 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s, transform 0.15s;
+      border-radius: 5px 5px 0 0;
+      transition: height 0.75s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s, transform 0.18s, box-shadow 0.18s;
     }
 
     .bar-col:hover .bar {
-      filter: brightness(1.2);
-      transform: scaleY(1.03);
+      filter: brightness(1.18);
+      transform: scaleY(1.05);
       transform-origin: bottom;
+      box-shadow: 0 0 14px var(--bar-glow, rgba(56, 139, 253, 0.45));
     }
 
     .bar-col.selected .bar {
@@ -454,10 +525,15 @@
         <div class="kpi-value c-green" id="kpiTotal">0</div>
         <div class="kpi-sub" id="kpiActiveDays">—</div>
       </div>
-      <div class="kpi">
-        <div class="kpi-label">Current Streak</div>
-        <div class="kpi-value c-cyan" id="kpiCurrent">0</div>
+      <div class="kpi streak-kpi" id="streakCard">
+        <div class="kpi-label">
+          Current Streak <span class="streak-tier-pill" id="streakTierBadge">Starter</span>
+        </div>
+        <div class="kpi-value" id="kpiCurrent" style="color: var(--tier-color)">0</div>
         <div class="kpi-sub" id="kpiLastContrib">—</div>
+        <div class="streak-progress">
+          <div class="streak-progress-fill" id="streakProgressFill"></div>
+        </div>
       </div>
       <div class="kpi">
         <div class="kpi-label">Longest Streak</div>
@@ -475,7 +551,11 @@
       <div class="panel">
         <div class="panel-header">
           <span class="panel-title">Monthly Contributions</span>
-          <span class="panel-sub">Hover for details · Click bar to filter log</span>
+          <span class="legend-dots">
+            <span class="legend-dot" style="--dot-color: var(--green-4)">Peak</span>
+            <span class="legend-dot" style="--dot-color: var(--blue)">Moderate</span>
+            <span class="legend-dot" style="--dot-color: var(--red)">Trough</span>
+          </span>
         </div>
         <div class="bars-wrap" id="monthlyBars"></div>
         <div class="bars-labels" id="monthlyLabels"></div>
@@ -598,13 +678,64 @@
       return 4;
     }
 
-    function barColor(total, maxVal) {
-      if (total <= 0 || maxVal <= 0) return "#21262d";
-      const r = total / maxVal;
-      if (r >= 0.75) return "#39d353";
-      if (r >= 0.45) return "#26a641";
-      if (r >= 0.20) return "#006d32";
-      return "#0e4429";
+    const STREAK_TIERS = [
+      { min: 365, name: "Legend 365+", color: "#00e5ff", glow: "24px" },
+      { min: 180, name: "Ruby 180+", color: "#f85149", glow: "22px" },
+      { min: 120, name: "Gold 120+", color: "#f59e0b", glow: "20px" },
+      { min: 90, name: "Amethyst 90+", color: "#a78bfa", glow: "18px" },
+      { min: 60, name: "Sapphire 60+", color: "#388bfd", glow: "16px" },
+      { min: 30, name: "Emerald 30+", color: "#39d353", glow: "14px" },
+      { min: 0, name: "Starter", color: "#00e5ff", glow: "10px" },
+    ];
+
+    function getStreakTier(days) {
+      return STREAK_TIERS.find((t) => days >= t.min) || STREAK_TIERS[STREAK_TIERS.length - 1];
+    }
+
+    function tierForValue(val, maxVal) {
+      if (val <= 0 || maxVal <= 0) {
+        return { label: "Zero", color: "#21262d", gradient: "#21262d", glow: "transparent" };
+      }
+      const r = val / maxVal;
+      if (r >= 0.65) {
+        return {
+          label: "Peak",
+          color: "#39d353",
+          gradient: "linear-gradient(180deg, #39d353 0%, #26a641 100%)",
+          glow: "rgba(57, 211, 83, 0.55)",
+        };
+      }
+      if (r >= 0.20) {
+        return {
+          label: "Moderate",
+          color: "#388bfd",
+          gradient: "linear-gradient(180deg, #58a6ff 0%, #1f6feb 100%)",
+          glow: "rgba(56, 139, 253, 0.55)",
+        };
+      }
+      return {
+        label: "Trough",
+        color: "#f85149",
+        gradient: "linear-gradient(180deg, #ff7b72 0%, #da3633 100%)",
+        glow: "rgba(248, 81, 73, 0.55)",
+      };
+    }
+
+    function buildSmoothPath(pts, minY, maxY) {
+      if (pts.length < 2) return "";
+      const cmds = [`M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i > 0 ? i - 1 : i];
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+        const c1x = p1.x + (p2.x - p0.x) / 6;
+        const c1y = Math.max(minY, Math.min(maxY, p1.y + (p2.y - p0.y) / 6));
+        const c2x = p2.x - (p3.x - p1.x) / 6;
+        const c2y = Math.max(minY, Math.min(maxY, p2.y - (p3.y - p1.y) / 6));
+        cmds.push(`C ${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`);
+      }
+      return cmds.join(" ");
     }
 
     async function loadLiveData() {
@@ -650,10 +781,21 @@
       document.getElementById("syncStatus").textContent =
         `Synced ${new Date(data.last_updated || Date.now()).toLocaleTimeString()}`;
 
+      const streak = data.current_streak || 0;
+      const tier = getStreakTier(streak);
+      const streakCard = document.getElementById("streakCard");
+      streakCard.style.setProperty("--tier-color", tier.color);
+      streakCard.style.setProperty("--tier-glow", tier.glow);
+      document.getElementById("streakTierBadge").textContent = tier.name;
+      const next30 = (Math.floor(streak / 30) + 1) * 30;
+      const intoTier = streak % 30;
+      const pct30 = streak > 0 && intoTier === 0 ? 100 : Math.round((intoTier / 30) * 100);
+      document.getElementById("streakProgressFill").style.width = `${pct30}%`;
+
       animateCounter(document.getElementById("kpiTotal"), total365);
       document.getElementById("kpiActiveDays").textContent = `${activeDays} active days`;
-      animateCounter(document.getElementById("kpiCurrent"), data.current_streak || 0, " days");
-      document.getElementById("kpiLastContrib").textContent = `Last: ${data.last_contribution_date || "—"}`;
+      animateCounter(document.getElementById("kpiCurrent"), streak, " days");
+      document.getElementById("kpiLastContrib").textContent = `${next30 - streak}d to ${next30}d tier · Last: ${data.last_contribution_date || "—"}`;
       animateCounter(document.getElementById("kpiLongest"), data.longest_streak || 0, " days");
       animateCounter(document.getElementById("kpiPeak"), peak.count);
       document.getElementById("kpiPeakDate").textContent = peak.date;
@@ -688,27 +830,34 @@
       barsEl.innerHTML = "";
       labelsEl.innerHTML = "";
 
-      months.forEach((mo) => {
+      months.forEach((mo, idx) => {
         const col = document.createElement("div");
         col.className = `bar-col${appState.selectedMonth === mo.key ? " selected" : ""}`;
         const pct = Math.max(2, Math.round((mo.total / maxVal) * 100));
         const share = total365 > 0 ? ((mo.total / total365) * 100).toFixed(1) : "0.0";
+        const tier = tierForValue(mo.total, maxVal);
 
         const valEl = document.createElement("span");
         valEl.className = "bar-val";
         valEl.textContent = mo.total > 0 ? mo.total : "";
+        valEl.style.color = mo.total > 0 ? tier.color : "var(--muted)";
 
         const barEl = document.createElement("div");
         barEl.className = "bar";
         barEl.style.height = "0%";
-        barEl.style.background = barColor(mo.total, maxVal);
+        barEl.style.background = tier.gradient;
+        barEl.style.setProperty("--bar-glow", tier.glow);
+        barEl.style.transitionDelay = `${idx * 45}ms`;
         requestAnimationFrame(() => {
           barEl.style.height = mo.total > 0 ? `${pct}%` : "3px";
         });
 
         col.append(valEl, barEl);
         col.addEventListener("mousemove", (ev) =>
-          showTooltip(ev, `<strong>${mo.key}</strong><br/>${mo.total} contributions (${share}% of year)`)
+          showTooltip(
+            ev,
+            `<strong>${mo.key}</strong> <span style="color:${tier.color}">(${tier.label})</span><br/>${mo.total} contributions (${share}% of year)`
+          )
         );
         col.addEventListener("mouseleave", hideTooltip);
         col.addEventListener("click", () => {
@@ -757,16 +906,20 @@
         ...w,
       }));
 
-      const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
-      const area = `M ${pts[0].x.toFixed(1)},${padT + plotH} ` +
-        pts.map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ") +
-        ` L ${pts[pts.length - 1].x.toFixed(1)},${padT + plotH} Z`;
+      const smoothD = buildSmoothPath(pts, padT, padT + plotH);
+      const area = `${smoothD} L ${pts[pts.length - 1].x.toFixed(1)},${padT + plotH} L ${pts[0].x.toFixed(1)},${padT + plotH} Z`;
 
       svg.innerHTML = `
         <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#39d353"/>
+            <stop offset="50%" stop-color="#388bfd"/>
+            <stop offset="100%" stop-color="#f85149"/>
+          </linearGradient>
           <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.30"/>
-            <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#39d353" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#388bfd" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#f85149" stop-opacity="0.02"/>
           </linearGradient>
         </defs>
         <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#21262d"/>
@@ -776,18 +929,22 @@
         <text x="${padL - 6}" y="${padT + plotH / 2 + 4}" fill="#6e7681" font-size="10" text-anchor="end">${Math.round(maxVal / 2)}</text>
         <text x="${padL - 6}" y="${padT + plotH + 4}" fill="#6e7681" font-size="10" text-anchor="end">0</text>
         <path d="${area}" fill="url(#areaGrad)"/>
-        <polyline class="trend-line" fill="none" stroke="#00e5ff" stroke-width="2.2" points="${poly}"/>
+        <path class="trend-line" d="${smoothD}" fill="none" stroke="url(#lineGrad)" stroke-width="2.6" stroke-linecap="round"/>
       `;
 
       pts.forEach((p) => {
+        const tier = tierForValue(p.total, maxVal);
         const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         c.setAttribute("cx", p.x.toFixed(1));
         c.setAttribute("cy", p.y.toFixed(1));
-        c.setAttribute("r", p.total > 0 ? "3.2" : "2");
-        c.setAttribute("fill", p.total > 0 ? "#00e5ff" : "#30363d");
+        c.setAttribute("r", p.total > 0 ? "3.8" : "2");
+        c.setAttribute("fill", p.total > 0 ? tier.color : "#30363d");
         c.setAttribute("class", "trend-dot");
         c.addEventListener("mousemove", (ev) =>
-          showTooltip(ev, `<strong>Week of ${p.start}</strong><br/>${p.total} contributions`)
+          showTooltip(
+            ev,
+            `<strong>Week of ${p.start}</strong> <span style="color:${tier.color}">(${tier.label})</span><br/>${p.total} contributions`
+          )
         );
         c.addEventListener("mouseleave", hideTooltip);
         svg.appendChild(c);
