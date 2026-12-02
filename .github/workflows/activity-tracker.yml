@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
 
   schedule:
-    # 00:15 Ethiopia time (UTC+3)
-    - cron: "15 21 * * *"
+    # Run every 5 minutes (includes 00:15 Ethiopia time / UTC+3)
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
