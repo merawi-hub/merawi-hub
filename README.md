@@ -1,150 +1,169 @@
-
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00E5FF&center=true&vCenter=true&width=850&height=80&lines=MERAWI+AYELE;SOFTWARE+ENGINEER;FULL-STACK+WEB+DEVELOPER;BACKEND+DEVELOPER;PROBLEM+SOLVER" alt="Merawi Ayele - Software Engineer - Full-Stack Web Developer" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00E5FF&center=true&vCenter=true&width=850&height=80&lines=MERAWI+AYELE;SOFTWARE+ENGINEER;FULL-STACK+WEB+DEVELOPER;BACKEND+DEVELOPER;PROBLEM+SOLVER" alt="Merawi Ayele - Software Engineer" />
 
 <br/>
 
 **Building scalable solutions. Turning ideas into reality.**
 
-I develop practical software applications, design reliable backend systems,
-and create intuitive user experiences.
-
 <br/>
 
-[![GitHub](https://img.shields.io/badge/GitHub-merawi--hub-181717?style=for-the-badge&logo=github)](https://github.com/merawi-hub)
-[![Email](https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:merawikelemework5@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-Connect-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/sibuh0525)
+[![GitHub](https://img.shields.io/badge/GitHub-merawi--hub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/merawi-hub)
+[![Email](https://img.shields.io/badge/Email-Contact-00E5FF?style=for-the-badge&logo=gmail&logoColor=white)](mailto:merawikelemework5@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-Connect-00E5FF?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/sibuh0525)
 
 </div>
 
----
+<br/>
 
+## 👨‍💻 About Me
 
-# 👨‍💻 About Me
+I'm **Merawi Ayele**, a Software Engineer focused on building practical, scalable software solutions that solve real-world problems.
 
-I'm **Merawi Ayele**, a Software Engineer passionate about building practical, scalable, and user-focused software solutions.
+I specialize in full-stack web development with a strong focus on backend architecture and RESTful API design. I'm passionate about continuous learning, improving my engineering skills, and collaborating on meaningful projects that create value.
 
--  Focused on full-stack web development.
--  Interested in backend architecture and RESTful API development.
--  Enjoy solving real-world problems through technology.
--  Continuously learning new technologies and improving my engineering skills.
--  Open to collaboration, innovative ideas, and challenging projects.
+**What drives me:**
+- Designing reliable backend systems and intuitive user experiences
+- Building software that solves practical problems
+- Exploring new technologies and development patterns
+- Contributing to impactful software products
 
-My goal is to transform ideas into reliable software products that create meaningful value.
+<br/>
 
+## 🛠️ Technical Expertise
 
+<table>
+<tr>
+<td valign="top" width="50%">
 
-  Tech Stack & Technologies
-
-  Languages
+### Programming Languages
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
-  Frontend Development
+### Frontend Development
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
 
-  Backend Development
+</td>
+<td valign="top" width="50%">
+
+### Backend Development
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![REST API](https://img.shields.io/badge/REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 
-  Database & Tools
+### Database Management
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+
+### Development Tools
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![DBeaver](https://img.shields.io/badge/DBeaver-382923?style=for-the-badge&logo=dbeaver&logoColor=white)
 
-## 🌐 Let's Connect
+</td>
+</tr>
+</table>
 
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:youremail@example.com)
-[![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/sibuh0525)
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/sibuh05)
-[![Portfolio](https://img.shields.io/badge/Coming%20Soon-Portfolio-lightgrey?style=for-the-badge)](https://your-portfolio-link.com)
+<br/>
 
----
+## 💼 Featured Projects
 
+<details open>
+<summary><b>💊 MediFind — Multi-Pharmacy Medicine Marketplace</b></summary>
+<br/>
 
+A digital platform connecting customers with multiple pharmacies for medicine searching, price comparison, and nearby pharmacy discovery.
 
+**Technologies:** `Laravel` · `Vue 3` · `MySQL`
 
- Featured Projects
+[![View Repository](https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/merawi-hub/MediFind)
 
-   💊 MediFind — Multi-Pharmacy Medicine Marketplace
-A platform that connects customers with multiple pharmacies, allowing them to search medicines, compare prices, and find nearby pharmacies.
+</details>
 
-**Technologies:** Laravel · Vue 3 · MySQL
+<details open>
+<summary><b>📚 TutoReach — Home Tutoring Marketplace</b></summary>
+<br/>
 
-[View Repository](https://github.com/merawi-hub/MediFind)
+A comprehensive platform connecting students and guardians with qualified home tutors. Features include teacher registration, approval workflows, scheduling, and commission management.
 
----
+**Technologies:** `Laravel` · `Vue 3` · `MySQL`
 
-   📚 TutoReach — Home Tutoring Marketplace
-A digital platform connecting students and guardians with qualified home tutors. Includes tutor registration, approval, scheduling, and platform commission management.
+[![View Repository](https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/merawi-hub/TutoReach)
 
-**Technologies:** Laravel · Vue 3 · MySQL
+</details>
 
-[View Repository](https://github.com/merawi-hub/TutoReach)
+<details open>
+<summary><b>🏥 Clinic Appointment Scheduling System</b></summary>
+<br/>
 
----
+Django-based application for managing doctor availability, patient appointments, appointment approvals, and emergency scheduling.
 
-  🏥 Clinic Appointment Scheduling System
-A Django-based application for managing doctor availability, patient appointments, appointment approvals, and emergency scheduling.
+**Technologies:** `Python` · `Django` · `SQLite`
 
-**Technologies:** Python · Django · SQLite
+[![View Repository](https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/merawi-hub/Clinic_appointment_scheduling_system)
 
-[View Repository](https://github.com/merawi-hub/Clinic_appointment_scheduling_system)
+</details>
 
----
+<details open>
+<summary><b>🌐 Personal Portfolio</b></summary>
+<br/>
 
-  🌐 Personal Portfolio
 A personal portfolio showcasing my software engineering skills, projects, and development journey.
 
-**Technologies:** HTML · CSS · JavaScript
+**Technologies:** `HTML` · `CSS` · `JavaScript`
 
-[View Repository](https://github.com/merawi-hub/My_Portfolio)
+[![View Repository](https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/merawi-hub/My_Portfolio)
 
+</details>
 
-
-
-
----
+<br/>
 
 ## 📊 GitHub Activity Dashboard
 
 <div align="center">
-  <img src="./assets/streak-dashboard.svg" alt="GitHub Activity Dashboard" width="100%" />
+  <img src="./assets/streak-dashboard.svg" alt="GitHub Activity Dashboard" width="95%" />
 </div>
 
+<br/>
 
+## 📈 GitHub Statistics
 
-## 📊 GitHub Stats
+<div align="center">
+  <img src="https://github-readme-stats.vercel.app/api?username=merawi-hub&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00E5FF&icon_color=00E5FF&text_color=E6EDF3" alt="GitHub Stats" width="49%" />
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=merawi-hub&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00E5FF&text_color=E6EDF3" alt="Top Languages" width="49%" />
+</div>
 
-![Merawi's GitHub Stats](https://github-readme-stats.vercel.app/api?username=merawi-hub&show_icons=true&theme=tokyonight)  
-![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=merawi-hub&layout=compact&theme=tokyonight)
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=merawi-hub&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=00E5FF&line=00E5FF&point=E6EDF3" alt="Contribution Graph" width="95%" />
+</div>
+
+<br/>
+
+## 🌐 Let's Connect
+
+<div align="center">
+
+[![GitHub](https://img.shields.io/badge/GitHub-merawi--hub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/merawi-hub)
+[![Email](https://img.shields.io/badge/Email-merawikelemework5@gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:merawikelemework5@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-@sibuh0525-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/sibuh0525)
+[![Instagram](https://img.shields.io/badge/Instagram-@sibuh05-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/sibuh05)
+
+</div>
+
+<br/>
+
+<div align="center">
+  <img src="https://komarev.com/ghpvc/?username=merawi-hub&label=Profile%20Views&color=00E5FF&style=for-the-badge" alt="Profile Views" />
+</div>
+
+<br/>
 
 ---
 
-## 📈 Contribution Activity
+<div align="center">
 
-[![Merawi's GitHub Activity Graph](https://github-readme-activity-graph.vercel.app/graph?username=merawi-hub&theme=tokyo-night)](https://github.com/merawi-hub)
+*"Building software that matters, one commit at a time."* 🚀
 
----
-
-## 🛠 Tech Stack
-
-![JavaScript](https://img.shields.io/badge/-JavaScript-black?style=flat-square&logo=javascript)
-![React](https://img.shields.io/badge/-React-black?style=flat-square&logo=react)
-![Node.js](https://img.shields.io/badge/-Node.js-black?style=flat-square&logo=node.js)
-![MongoDB](https://img.shields.io/badge/-MongoDB-black?style=flat-square&logo=mongodb)
-![MySQL](https://img.shields.io/badge/-MySQL-black?style=flat-square&logo=mysql)
-![Java](https://img.shields.io/badge/-Java-black?style=flat-square&logo=java)
-![Firebase](https://img.shields.io/badge/-Firebase-black?style=flat-square&logo=firebase)
-
----
-
-.................................................................................................
-
-> _"The best way to predict the future is to create it."_ 🌱
-
+</div>
