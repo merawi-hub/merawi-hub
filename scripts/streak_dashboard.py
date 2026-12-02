@@ -499,7 +499,7 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
             f'<polyline fill="none" stroke="{CYAN}" stroke-width="2.2" '
             f'stroke-linejoin="round" stroke-linecap="round" '
             f'pathLength="1000" stroke-dasharray="1000" '
-            f'stroke-dashoffset="1000" points="{poly_coords}">'
+            f'stroke-dashoffset="0" points="{poly_coords}">'
             f'<animate attributeName="stroke-dashoffset" from="1000" to="0" '
             f'dur="1.0s" fill="freeze"/>'
             f'</polyline>'
