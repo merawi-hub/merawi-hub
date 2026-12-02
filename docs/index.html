@@ -629,6 +629,17 @@
         </div>
       </div>
     </section>
+
+    <section class="panel" id="about-3d">
+      <div class="panel-header">
+        <span class="panel-title">Beyond the Code · Interactive 3D Stage</span>
+        <span class="panel-sub" id="about3dHint">Move cursor or hover any card to shift 3D orbit &amp; warp</span>
+      </div>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: center;">
+        <canvas id="torusCanvas" width="420" height="320" style="width:100%; max-width:420px; margin:0 auto; display:block; border-radius:12px; background:#0d1117; border:1px solid #21262d; cursor:grab;"></canvas>
+        <div id="aboutCardsGrid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;"></div>
+      </div>
+    </section>
   </div>
 
   <div id="tooltip"></div>
@@ -1087,6 +1098,112 @@
 
     refresh();
     setInterval(refresh, 60000);
+
+    // Interactive 3D Torus + 6 Hover-Reactive About Cards
+    (function initAbout3D() {
+      const canvas = document.getElementById("torusCanvas");
+      const ctx = canvas.getContext("2d");
+      const grid = document.getElementById("aboutCardsGrid");
+      const cards = [
+        { title: "Books & Deep Reading", sub: "Systems, philosophy & craft", detail: "Exploring software design, architecture & timeless ideas.", color: "#f59e0b" },
+        { title: "Coffee & Late Builds", sub: "Quiet focus & fresh ideas", detail: "Fueling deep work sessions and late-night problem solving.", color: "#00e5ff" },
+        { title: "Clean Architecture", sub: "Scalable APIs & data models", detail: "Designing maintainable schemas, services & RESTful APIs.", color: "#39d353" },
+        { title: "Web & Mobile Craft", sub: "End-to-end user experiences", detail: "Building responsive interfaces across Laravel, Vue & mobile.", color: "#a78bfa" },
+        { title: "Continuous Learner", sub: "Always exploring new tech", detail: "Iterating daily and sharpening engineering fundamentals.", color: "#388bfd" },
+        { title: "Detail-Oriented Builder", sub: "Ideas into reliable tools", detail: "Turning practical problems into polished, working software.", color: "#f85149" },
+      ];
+
+      let hoverColor = null;
+      let warpMode = false;
+      let targetTiltX = 0.65, targetTiltY = 0;
+      let angleY = 0, angleX = 0.65;
+
+      cards.forEach((c) => {
+        const el = document.createElement("div");
+        el.className = "milestone";
+        el.style.borderColor = c.color + "55";
+        el.style.cursor = "pointer";
+        el.style.transition = "transform 0.22s, box-shadow 0.22s, border-color 0.22s";
+        el.innerHTML = `<div class="milestone-title" style="color:${c.color}">${c.title}</div><div class="milestone-status" style="color:#e6edf3">${c.sub}</div>`;
+        el.addEventListener("mouseenter", () => {
+          hoverColor = c.color;
+          warpMode = true;
+          el.style.transform = "translateY(-4px) scale(1.03)";
+          el.style.borderColor = c.color;
+          el.style.boxShadow = `0 0 18px ${c.color}55`;
+        });
+        el.addEventListener("mousemove", (ev) => showTooltip(ev, `<strong style="color:${c.color}">${c.title}</strong><br/>${c.detail}`));
+        el.addEventListener("mouseleave", () => {
+          hoverColor = null;
+          warpMode = false;
+          el.style.transform = "";
+          el.style.borderColor = c.color + "55";
+          el.style.boxShadow = "";
+          hideTooltip();
+        });
+        grid.appendChild(el);
+      });
+
+      canvas.addEventListener("mousemove", (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const nx = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((ev.clientY - rect.top) / rect.height) * 2 - 1;
+        targetTiltY = nx * 1.4;
+        targetTiltX = 0.65 + ny * 0.9;
+        warpMode = true;
+      });
+      canvas.addEventListener("mouseleave", () => {
+        warpMode = false;
+        targetTiltX = 0.65;
+      });
+
+      function drawTorus() {
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        const speed = warpMode ? 0.045 : 0.015;
+        angleY += speed;
+        angleX += (targetTiltX - angleX) * 0.08;
+
+        const R = 74, r = 28, uSteps = 22, vSteps = 12;
+        const colors = ["#00e5ff", "#388bfd", "#a78bfa", "#39d353"];
+        const pts = [];
+
+        for (let i = 0; i < uSteps; i++) {
+          const u = (i / uSteps) * Math.PI * 2;
+          const ring = [];
+          for (let j = 0; j < vSteps; j++) {
+            const v = (j / vSteps) * Math.PI * 2;
+            const x = (R + r * Math.cos(v)) * Math.cos(u);
+            const y = r * Math.sin(v);
+            const z = (R + r * Math.cos(v)) * Math.sin(u);
+            const ay = angleY + targetTiltY * 0.4;
+            const x1 = x * Math.cos(ay) + z * Math.sin(ay);
+            const z1 = -x * Math.sin(ay) + z * Math.cos(ay);
+            const y2 = y * Math.cos(angleX) - z1 * Math.sin(angleX);
+            const z2 = y * Math.sin(angleX) + z1 * Math.cos(angleX);
+            const s = 320 / (320 - z2);
+            ring.push({ x: W / 2 + x1 * s, y: H / 2 + y2 * s, z: z2 });
+          }
+          pts.push(ring);
+        }
+
+        for (let i = 0; i < uSteps; i++) {
+          ctx.beginPath();
+          for (let j = 0; j <= vSteps; j++) {
+            const p = pts[i][j % vSteps];
+            if (j === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+          ctx.strokeStyle = hoverColor || colors[i % colors.length];
+          ctx.globalAlpha = warpMode ? 0.78 : 0.55;
+          ctx.lineWidth = warpMode ? 1.6 : 1.15;
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(drawTorus);
+      }
+      drawTorus();
+    })();
   </script>
 </body>
 </html>

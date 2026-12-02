@@ -11,7 +11,9 @@
 ## About Me
 
 <div align="center">
-  <img src="./assets/about-3d.svg" alt="About Merawi Ayele — 3D Interactive Showcase" width="100%" />
+  <a href="https://merawi-hub.github.io/merawi-hub/#about-3d" title="Open Interactive 3D Showcase">
+    <img src="./assets/about-3d.svg" alt="About Merawi Ayele — 3D Interactive Showcase" width="100%" />
+  </a>
 </div>
 
 ---
