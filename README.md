@@ -10,12 +10,9 @@
 
 ## About Me
 
-I am **Merawi Ayele**, a **Software Engineer** focused on designing and building reliable web applications from database schema to user interface.
-
-- **Full-stack web development** with clean, maintainable architectures
-- **Backend architecture** and **RESTful APIs** built for clarity and scale
-- **Database design** and practical data modeling
-- **Practical software engineering** aimed at solving real-world problems
+<div align="center">
+  <img src="./assets/about-3d.svg" alt="About Merawi Ayele — 3D Interactive Showcase" width="100%" />
+</div>
 
 ---
 
