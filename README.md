@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&duration=3000&pause=800&color=00E5FF&center=true&vCenter=true&width=900&height=90&lines=MERAWI+AYELE;SOFTWARE+ENGINEER;FULL-STACK+WEB+DEVELOPER;BACKEND+DEVELOPER;PROBLEM+SOLVER" alt="Merawi Ayele" />
-
-### Building practical, scalable, and user-focused software solutions
+<img src="./assets/hero-banner.svg" alt="Merawi Ayele - Software Engineer" width="100%" />
 
 ![Profile Views](https://komarev.com/ghpvc/?username=merawi-hub&color=00E5FF&style=flat-square&label=PROFILE+VIEWS)
 

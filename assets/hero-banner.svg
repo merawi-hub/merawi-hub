@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 960 220" role="img" aria-label="Merawi Ayele - Software Engineer">
+  <defs>
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF">
+        <animate attributeName="stop-color" values="#00E5FF;#388BFD;#A78BFA;#39D353;#00E5FF" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#388BFD">
+        <animate attributeName="stop-color" values="#388BFD;#A78BFA;#39D353;#00E5FF;#388BFD" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#A78BFA">
+        <animate attributeName="stop-color" values="#A78BFA;#39D353;#00E5FF;#388BFD;#A78BFA" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="descGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="35%" stop-color="#39D353"/>
+      <stop offset="70%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <linearGradient id="dividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="neonGlow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-15%" y="-30%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Large Glowing Name -->
+  <text x="480" y="78" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="66" font-weight="800" letter-spacing="6"
+        fill="url(#nameGrad)" filter="url(#neonGlow)">
+    <animate attributeName="opacity" values="0.86;1;0.86" dur="3.5s" repeatCount="indefinite"/>
+    MERAWI AYELE
+  </text>
+
+  <!-- Smoothly Cross-Fading Role Titles (12s cycle) -->
+  <text x="480" y="126" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="4"
+        fill="#00E5FF" filter="url(#softGlow)" opacity="1">
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.05;0.22;0.27;1" dur="12s" repeatCount="indefinite"/>
+    SOFTWARE ENGINEER
+  </text>
+
+  <text x="480" y="126" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="4"
+        fill="#39D353" filter="url(#softGlow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.25;0.30;0.47;0.52;1" dur="12s" repeatCount="indefinite"/>
+    FULL-STACK WEB DEVELOPER
+  </text>
+
+  <text x="480" y="126" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="4"
+        fill="#388BFD" filter="url(#softGlow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.50;0.55;0.72;0.77;1" dur="12s" repeatCount="indefinite"/>
+    BACKEND DEVELOPER
+  </text>
+
+  <text x="480" y="126" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="22" font-weight="700" letter-spacing="4"
+        fill="#A78BFA" filter="url(#softGlow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.75;0.80;0.96;1" dur="12s" repeatCount="indefinite"/>
+    PROBLEM SOLVER
+  </text>
+
+  <!-- Subtle Glowing Accent Line -->
+  <rect x="220" y="146" width="520" height="2" rx="1" fill="url(#dividerGrad)"/>
+
+  <!-- Colorful Gradient Description -->
+  <text x="480" y="182" text-anchor="middle"
+        font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif"
+        font-size="18" font-weight="600" letter-spacing="0.6"
+        fill="url(#descGrad)" filter="url(#softGlow)">
+    Building practical, scalable, and user-focused software solutions
+  </text>
+</svg>
