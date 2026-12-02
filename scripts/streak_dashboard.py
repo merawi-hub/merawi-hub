@@ -86,8 +86,8 @@ def generate_dashboard():
 
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" '
-        'width="100%" viewBox="0 0 1000 390">',
-        f'<rect width="1000" height="390" rx="16" fill="{BACKGROUND}"/>',
+        'width="100%" viewBox="0 0 1000 250">',
+        f'<rect width="1000" height="250" rx="16" fill="{BACKGROUND}"/>',
         f'<text x="40" y="42" fill="{TEXT}" font-size="23" '
         'font-family="Arial" font-weight="bold">'
         'GitHub Activity Dashboard</text>',
@@ -120,59 +120,13 @@ def generate_dashboard():
             f'font-family="Arial">{escape(value)}</text>',
         ])
 
-    svg.append(
-        f'<text x="40" y="225" fill="{TEXT}" font-size="14" '
-        'font-family="Arial" font-weight="bold">'
-        'Contribution Activity</text>'
-    )
-
-    for week_index, week_start in enumerate(weeks):
-        for day_index in range(7):
-            current_day = week_start + timedelta(days=day_index)
-
-            if current_day < start_date or current_day > end_date:
-                continue
-
-            count = contributions.get(current_day, 0)
-            level = contribution_level(count)
-
-            x = heatmap_x + week_index * step
-            y = heatmap_y + day_index * step
-
-            svg.append(
-                f'<rect x="{x}" y="{y}" width="{cell_size}" '
-                f'height="{cell_size}" rx="2" fill="{LEVELS[level]}">'
-                f'<title>{current_day.isoformat()}: '
-                f'{count} contributions</title></rect>'
-            )
-
-    # Contribution intensity legend.
-    legend_x = 795
-    legend_y = 365
-
-    svg.append(
-        f'<text x="{legend_x - 45}" y="{legend_y + 10}" '
-        f'fill="{MUTED}" font-size="10" font-family="Arial">Less</text>'
-    )
-
-    for index, color in enumerate(LEVELS):
-        svg.append(
-            f'<rect x="{legend_x + index * 19}" y="{legend_y}" '
-            f'width="12" height="12" rx="2" fill="{color}"/>'
-        )
-
-    svg.append(
-        f'<text x="{legend_x + 110}" y="{legend_y + 10}" '
-        f'fill="{MUTED}" font-size="10" font-family="Arial">More</text>'
-    )
-
     milestone_text = (
         f"{len(milestones)} milestone(s) earned"
         if milestones else "No milestones earned yet"
     )
 
     svg.extend([
-        f'<text x="40" y="365" fill="{MUTED}" font-size="11" '
+        f'<text x="40" y="225" fill="{MUTED}" font-size="11" '
         f'font-family="Arial">{escape(milestone_text)}</text>',
         '</svg>',
     ])
