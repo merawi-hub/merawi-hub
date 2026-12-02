@@ -1157,14 +1157,31 @@
         targetTiltX = 0.65;
       });
 
-      function drawTorus() {
+      const HELLOS = [
+        ["Hello", "#00e5ff"], ["ሰላም", "#39d353"], ["Akkam", "#f59e0b"], ["Hola", "#a78bfa"],
+        ["Bonjour", "#388bfd"], ["Hallo", "#ec4899"], ["Ciao", "#00e5ff"], ["Olá", "#39d353"],
+        ["مرحبا", "#f59e0b"], ["你好", "#a78bfa"], ["こんにちは", "#388bfd"], ["안녕하세요", "#f85149"],
+        ["नमस्ते", "#00e5ff"], ["Habari", "#39d353"], ["Привет", "#f59e0b"], ["Merhaba", "#a78bfa"],
+        ["Γεια σου", "#388bfd"], ["Hej", "#ec4899"], ["Hei", "#00e5ff"], ["Cześć", "#39d353"],
+        ["Ahoj", "#f59e0b"], ["Szia", "#a78bfa"], ["Salut", "#388bfd"], ["Привіт", "#f85149"],
+        ["שלום", "#00e5ff"], ["سلام", "#39d353"], ["হ্যালো", "#f59e0b"], ["வணக்கம்", "#a78bfa"],
+        ["నమస్కారం", "#388bfd"], ["สวัสดี", "#ec4899"], ["Xin chào", "#00e5ff"], ["Halo", "#39d353"],
+        ["Hai", "#f59e0b"], ["Kumusta", "#a78bfa"], ["ආයුබෝවන්", "#388bfd"], ["Iska warran", "#f85149"],
+        ["Báwo ni", "#00e5ff"], ["Sawubona", "#39d353"], ["Sannu", "#f59e0b"], ["Kia ora", "#a78bfa"],
+        ["Aloha", "#388bfd"], ["Halló", "#ec4899"], ["გამარჯობა", "#00e5ff"], ["Բարև", "#39d353"],
+        ["Tere", "#f59e0b"], ["Sveiki", "#a78bfa"], ["Labas", "#388bfd"], ["Zdravo", "#f85149"],
+        ["Bok", "#00e5ff"], ["Kaixo", "#39d353"]
+      ];
+      let helloStart = performance.now();
+
+      function drawTorus(now) {
         const W = canvas.width, H = canvas.height;
         ctx.clearRect(0, 0, W, H);
-        const speed = warpMode ? 0.045 : 0.015;
+        const speed = warpMode ? 0.045 : 0.014;
         angleY += speed;
         angleX += (targetTiltX - angleX) * 0.08;
 
-        const R = 74, r = 28, uSteps = 22, vSteps = 12;
+        const R = 78, r = 28, uSteps = 22, vSteps = 12;
         const colors = ["#00e5ff", "#388bfd", "#a78bfa", "#39d353"];
         const pts = [];
 
@@ -1187,22 +1204,57 @@
           pts.push(ring);
         }
 
-        for (let i = 0; i < uSteps; i++) {
-          ctx.beginPath();
-          for (let j = 0; j <= vSteps; j++) {
-            const p = pts[i][j % vSteps];
-            if (j === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
+        function drawHalf(isFront) {
+          for (let i = 0; i < uSteps; i++) {
+            const c = hoverColor || colors[i % colors.length];
+            ctx.strokeStyle = c;
+            ctx.globalAlpha = isFront ? (warpMode ? 0.85 : 0.68) : 0.25;
+            ctx.lineWidth = isFront ? (warpMode ? 1.6 : 1.25) : 0.95;
+            ctx.beginPath();
+            for (let j = 0; j < vSteps; j++) {
+              const p1 = pts[i][j], p2 = pts[i][(j + 1) % vSteps];
+              const frontSeg = (p1.z + p2.z) * 0.5 >= 0;
+              if (frontSeg === isFront) {
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+              }
+            }
+            ctx.stroke();
           }
-          ctx.strokeStyle = hoverColor || colors[i % colors.length];
-          ctx.globalAlpha = warpMode ? 0.78 : 0.55;
-          ctx.lineWidth = warpMode ? 1.6 : 1.15;
-          ctx.stroke();
         }
+
+        // 1. Back half of Torus
+        drawHalf(false);
+
+        // 2. Current "Hello" word passing through the Torus hole
+        const wordDur = 2600;
+        const elapsed = (now || performance.now()) - helloStart;
+        const idx = Math.floor(elapsed / wordDur) % HELLOS.length;
+        const prog = (elapsed % wordDur) / wordDur;
+        const [word, wColor] = HELLOS[idx];
+        const wordScale = 0.35 + prog * 1.35;
+        const wordAlpha = prog < 0.15 ? prog / 0.15 : prog > 0.72 ? (1 - prog) / 0.28 : 1;
+
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.scale(wordScale, wordScale);
+        ctx.globalAlpha = Math.max(0, Math.min(1, wordAlpha));
+        ctx.font = "800 24px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = wColor;
+        ctx.shadowBlur = 16;
+        ctx.fillStyle = wColor;
+        ctx.fillText(word, 0, 0);
+        ctx.restore();
+
+        // 3. Front half of Torus
+        drawHalf(true);
+
         ctx.globalAlpha = 1;
         requestAnimationFrame(drawTorus);
       }
-      drawTorus();
+      requestAnimationFrame(drawTorus);
     })();
   </script>
 </body>
