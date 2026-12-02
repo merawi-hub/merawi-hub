@@ -44,11 +44,3 @@ Tools:         Git · GitHub · DBeaver
 </div>
 
 ---
-
-<div align="center">
-
-**Open to collaboration · Interested in backend architecture · Always learning**
-
-*Building software that matters, one commit at a time* 🚀
-
-</div>
