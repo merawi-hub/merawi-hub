@@ -378,10 +378,25 @@ def render_monthly_chart(metrics: DashboardMetrics) -> list[str]:
         if total > 0:
             bar_h = max(4.0, (total / scale_max) * plot_h)
             by = base_y - bar_h
-            bar_color = GREEN if total == max_val and max_val > 0 else BAR_GREEN
+            ratio = total / max_val if max_val > 0 else 0.0
+            if ratio >= 0.75:
+                bar_color = GREEN
+            elif ratio >= 0.45:
+                bar_color = BAR_GREEN
+            elif ratio >= 0.20:
+                bar_color = "#006D32"
+            else:
+                bar_color = "#0E4429"
+            delay = idx * 0.04
             parts.append(
                 f'<rect x="{bx:g}" y="{by:g}" width="{bar_w}" '
-                f'height="{bar_h:g}" rx="3" fill="{bar_color}"/>'
+                f'height="{bar_h:g}" rx="3" fill="{bar_color}">'
+                f'<animate attributeName="height" from="0" to="{bar_h:g}" '
+                f'begin="{delay:.2f}s" dur="0.55s" fill="freeze"/>'
+                f'<animate attributeName="y" from="{base_y:g}" to="{by:g}" '
+                f'begin="{delay:.2f}s" dur="0.55s" fill="freeze"/>'
+                f'<title>{MONTH_NAMES[mo - 1]}: {total} contributions</title>'
+                f'</rect>'
             )
             parts.append(
                 svg_text(
@@ -483,7 +498,11 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
         parts.append(
             f'<polyline fill="none" stroke="{CYAN}" stroke-width="2.2" '
             f'stroke-linejoin="round" stroke-linecap="round" '
-            f'points="{poly_coords}"/>'
+            f'pathLength="1000" stroke-dasharray="1000" '
+            f'stroke-dashoffset="1000" points="{poly_coords}">'
+            f'<animate attributeName="stroke-dashoffset" from="1000" to="0" '
+            f'dur="1.0s" fill="freeze"/>'
+            f'</polyline>'
         )
 
         if max_val > 0:
@@ -492,7 +511,10 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
             )
             parts.append(
                 f'<circle cx="{peak_x:.1f}" cy="{peak_y:.1f}" r="4" '
-                f'fill="{CYAN}" stroke="{BACKGROUND}" stroke-width="1.5"/>'
+                f'fill="{CYAN}" stroke="{BACKGROUND}" stroke-width="1.5">'
+                f'<animate attributeName="r" values="4;6.5;4" '
+                f'dur="2.4s" repeatCount="indefinite"/>'
+                f'</circle>'
             )
             label_anchor = "end" if peak_x > plot_x + plot_w * 0.75 else "start"
             label_dx = -8 if label_anchor == "end" else 8
