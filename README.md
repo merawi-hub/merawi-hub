@@ -56,7 +56,14 @@ I am **Merawi Ayele**, a **Software Engineer** focused on designing and building
 ## GitHub Activity Dashboard
 
 <div align="center">
-  <img src="./assets/streak-dashboard.svg" alt="GitHub Activity Dashboard" width="100%" />
+  <a href="https://merawi-hub.github.io/merawi-hub/" title="Open Interactive GitHub Activity Dashboard">
+    <img src="./assets/streak-dashboard.svg" alt="GitHub Activity Dashboard" width="100%" />
+  </a>
+  <p>
+    <a href="https://merawi-hub.github.io/merawi-hub/">
+      <strong>Open Interactive Analytics Dashboard (Hover, Filter &amp; Drill Down) →</strong>
+    </a>
+  </p>
 </div>
 
 ---
