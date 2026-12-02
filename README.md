@@ -68,15 +68,6 @@ I am **Merawi Ayele**, a **Software Engineer** focused on designing and building
 
 ---
 
-## GitHub Statistics
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=merawi-hub&show_icons=true&hide_border=false&bg_color=0D1117&border_color=30363D&title_color=00E5FF&text_color=E6EDF3&icon_color=39D353" alt="Merawi GitHub Statistics" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=merawi-hub&layout=compact&hide_border=false&bg_color=0D1117&border_color=30363D&title_color=00E5FF&text_color=E6EDF3" alt="Top Languages" height="170" />
-</div>
-
----
-
 ## Let's Connect
 
 <div align="center">
