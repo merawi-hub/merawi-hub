@@ -53,37 +53,6 @@ I am **Merawi Ayele**, a **Software Engineer** focused on designing and building
 
 ---
 
-## Featured Projects
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/merawi-hub/MediFind">MediFind</a></h3>
-      <p>Multi-pharmacy medicine marketplace connecting patients with nearby pharmacies and real-time medication availability.</p>
-      <p><strong>Tech:</strong> <code>Laravel</code> · <code>Vue 3</code> · <code>MySQL</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/merawi-hub/TutoReach">TutoReach</a></h3>
-      <p>Home tutoring marketplace enabling students and parents to discover, match, and coordinate with qualified tutors.</p>
-      <p><strong>Tech:</strong> <code>Laravel</code> · <code>Vue 3</code> · <code>MySQL</code></p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/merawi-hub/Clinic_appointment_scheduling_system">Clinic Appointment Scheduling System</a></h3>
-      <p>Web-based clinic scheduling platform for managing patient bookings, doctor availability, and appointment workflows.</p>
-      <p><strong>Tech:</strong> <code>Python</code> · <code>Django</code> · <code>SQLite</code></p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/merawi-hub/My_Portfolio">Personal Portfolio</a></h3>
-      <p>Responsive developer portfolio showcasing projects, technical skills, and direct contact channels.</p>
-      <p><strong>Tech:</strong> <code>HTML</code> · <code>CSS</code> · <code>JavaScript</code></p>
-    </td>
-  </tr>
-</table>
-
----
-
 ## GitHub Activity Dashboard
 
 <div align="center">
