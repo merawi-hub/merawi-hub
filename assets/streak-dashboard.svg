@@ -1,15 +1,485 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 250">
-<rect width="1000" height="250" rx="16" fill="#0D1117"/>
-<text x="40" y="42" fill="#E6EDF3" font-size="23" font-family="Arial" font-weight="bold">GitHub Activity Dashboard</text>
-<text x="40" y="67" fill="#8B949E" font-size="12" font-family="Arial">Last 365 days · Africa/Addis_Ababa</text>
-<rect x="40" y="90" width="290" height="105" rx="12" fill="#161B22" stroke="#30363D"/>
-<text x="60" y="122" fill="#8B949E" font-size="12" font-family="Arial">CURRENT STREAK</text>
-<text x="60" y="165" fill="#00E5FF" font-size="29" font-weight="bold" font-family="Arial">15 days</text>
-<rect x="347" y="90" width="290" height="105" rx="12" fill="#161B22" stroke="#30363D"/>
-<text x="367" y="122" fill="#8B949E" font-size="12" font-family="Arial">LONGEST STREAK</text>
-<text x="367" y="165" fill="#A78BFA" font-size="29" font-weight="bold" font-family="Arial">15 days</text>
-<rect x="654" y="90" width="290" height="105" rx="12" fill="#161B22" stroke="#30363D"/>
-<text x="674" y="122" fill="#8B949E" font-size="12" font-family="Arial">TOTAL CONTRIBUTIONS</text>
-<text x="674" y="165" fill="#39D353" font-size="29" font-weight="bold" font-family="Arial">273</text>
-<text x="40" y="225" fill="#8B949E" font-size="11" font-family="Arial">1 milestone(s) earned</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1000 720" role="img" aria-label="GitHub Activity Dashboard">
+<title>GitHub Activity Dashboard - @merawi-hub</title>
+<rect width="1000" height="720" rx="16" fill="#0D1117"/>
+<text x="32" y="52" fill="#E6EDF3" font-size="22" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">GitHub Activity Dashboard</text>
+<text x="32" y="74" fill="#8B949E" font-size="12" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@merawi-hub · Dec 3, 2025 – Dec 2, 2026 · 38 active days · Africa/Addis_Ababa</text>
+<rect x="500" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="514" y="52" fill="#8B949E" font-size="10" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">TOTAL (365D)</text>
+<text x="514" y="78" fill="#39D353" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">273</text>
+<rect x="660" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="674" y="52" fill="#8B949E" font-size="10" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">CURRENT STREAK</text>
+<text x="674" y="78" fill="#00E5FF" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">15 days</text>
+<rect x="820" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
+<text x="834" y="52" fill="#8B949E" font-size="10" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">LONGEST STREAK</text>
+<text x="834" y="78" fill="#A78BFA" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">15 days</text>
+<line x1="32" y1="108" x2="968" y2="108" stroke="#30363D" stroke-width="1"/>
+<rect x="32" y="124" width="936" height="204" rx="12" fill="#161B22" stroke="#30363D"/>
+<text x="52" y="150" fill="#E6EDF3" font-size="14" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Contribution Heatmap</text>
+<text x="948" y="150" fill="#8B949E" font-size="12" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">273 contributions in the last 365 days</text>
+<text x="52" y="212" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Mon</text>
+<text x="52" y="244" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Wed</text>
+<text x="52" y="276" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Fri</text>
+<text x="86" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec</text>
+<rect x="86" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-03: 0 contribution(s)</title></rect>
+<rect x="86" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-04: 0 contribution(s)</title></rect>
+<rect x="86" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-05: 0 contribution(s)</title></rect>
+<rect x="86" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-06: 0 contribution(s)</title></rect>
+<rect x="102" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-07: 0 contribution(s)</title></rect>
+<rect x="102" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-08: 0 contribution(s)</title></rect>
+<rect x="102" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-09: 0 contribution(s)</title></rect>
+<rect x="102" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-10: 0 contribution(s)</title></rect>
+<rect x="102" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-11: 0 contribution(s)</title></rect>
+<rect x="102" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-12: 0 contribution(s)</title></rect>
+<rect x="102" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-13: 0 contribution(s)</title></rect>
+<rect x="118" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-14: 0 contribution(s)</title></rect>
+<rect x="118" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-15: 0 contribution(s)</title></rect>
+<rect x="118" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-16: 0 contribution(s)</title></rect>
+<rect x="118" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-17: 0 contribution(s)</title></rect>
+<rect x="118" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-18: 0 contribution(s)</title></rect>
+<rect x="118" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-19: 0 contribution(s)</title></rect>
+<rect x="118" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-20: 0 contribution(s)</title></rect>
+<rect x="134" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-21: 0 contribution(s)</title></rect>
+<rect x="134" y="202" width="12" height="12" rx="2.5" fill="#006D32"><title>2025-12-22: 4 contribution(s)</title></rect>
+<rect x="134" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-23: 0 contribution(s)</title></rect>
+<rect x="134" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-24: 0 contribution(s)</title></rect>
+<rect x="134" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-25: 0 contribution(s)</title></rect>
+<rect x="134" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-26: 0 contribution(s)</title></rect>
+<rect x="134" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-27: 0 contribution(s)</title></rect>
+<text x="150" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jan</text>
+<rect x="150" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-28: 0 contribution(s)</title></rect>
+<rect x="150" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-29: 0 contribution(s)</title></rect>
+<rect x="150" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2025-12-30: 0 contribution(s)</title></rect>
+<rect x="150" y="234" width="12" height="12" rx="2.5" fill="#0E4429"><title>2025-12-31: 1 contribution(s)</title></rect>
+<rect x="150" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-01: 0 contribution(s)</title></rect>
+<rect x="150" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-02: 0 contribution(s)</title></rect>
+<rect x="150" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-03: 0 contribution(s)</title></rect>
+<rect x="166" y="186" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-01-04: 3 contribution(s)</title></rect>
+<rect x="166" y="202" width="12" height="12" rx="2.5" fill="#26A641"><title>2026-01-05: 8 contribution(s)</title></rect>
+<rect x="166" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-06: 0 contribution(s)</title></rect>
+<rect x="166" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-07: 0 contribution(s)</title></rect>
+<rect x="166" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-08: 0 contribution(s)</title></rect>
+<rect x="166" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-09: 0 contribution(s)</title></rect>
+<rect x="166" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-10: 0 contribution(s)</title></rect>
+<rect x="182" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-11: 0 contribution(s)</title></rect>
+<rect x="182" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-12: 0 contribution(s)</title></rect>
+<rect x="182" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-13: 0 contribution(s)</title></rect>
+<rect x="182" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-14: 0 contribution(s)</title></rect>
+<rect x="182" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-15: 0 contribution(s)</title></rect>
+<rect x="182" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-16: 0 contribution(s)</title></rect>
+<rect x="182" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-17: 0 contribution(s)</title></rect>
+<rect x="198" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-18: 0 contribution(s)</title></rect>
+<rect x="198" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-19: 0 contribution(s)</title></rect>
+<rect x="198" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-20: 0 contribution(s)</title></rect>
+<rect x="198" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-21: 0 contribution(s)</title></rect>
+<rect x="198" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-22: 0 contribution(s)</title></rect>
+<rect x="198" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-23: 0 contribution(s)</title></rect>
+<rect x="198" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-24: 0 contribution(s)</title></rect>
+<rect x="214" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-25: 0 contribution(s)</title></rect>
+<rect x="214" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-26: 0 contribution(s)</title></rect>
+<rect x="214" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-27: 0 contribution(s)</title></rect>
+<rect x="214" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-28: 0 contribution(s)</title></rect>
+<rect x="214" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-29: 0 contribution(s)</title></rect>
+<rect x="214" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-30: 0 contribution(s)</title></rect>
+<rect x="214" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-01-31: 0 contribution(s)</title></rect>
+<text x="230" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Feb</text>
+<rect x="230" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-01: 0 contribution(s)</title></rect>
+<rect x="230" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-02: 0 contribution(s)</title></rect>
+<rect x="230" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-03: 0 contribution(s)</title></rect>
+<rect x="230" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-04: 0 contribution(s)</title></rect>
+<rect x="230" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-05: 0 contribution(s)</title></rect>
+<rect x="230" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-06: 0 contribution(s)</title></rect>
+<rect x="230" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-07: 0 contribution(s)</title></rect>
+<rect x="246" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-08: 0 contribution(s)</title></rect>
+<rect x="246" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-09: 0 contribution(s)</title></rect>
+<rect x="246" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-10: 0 contribution(s)</title></rect>
+<rect x="246" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-11: 0 contribution(s)</title></rect>
+<rect x="246" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-12: 0 contribution(s)</title></rect>
+<rect x="246" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-13: 0 contribution(s)</title></rect>
+<rect x="246" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-14: 0 contribution(s)</title></rect>
+<rect x="262" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-15: 0 contribution(s)</title></rect>
+<rect x="262" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-16: 0 contribution(s)</title></rect>
+<rect x="262" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-17: 0 contribution(s)</title></rect>
+<rect x="262" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-18: 0 contribution(s)</title></rect>
+<rect x="262" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-19: 0 contribution(s)</title></rect>
+<rect x="262" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-20: 0 contribution(s)</title></rect>
+<rect x="262" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-21: 0 contribution(s)</title></rect>
+<rect x="278" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-22: 0 contribution(s)</title></rect>
+<rect x="278" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-23: 0 contribution(s)</title></rect>
+<rect x="278" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-24: 0 contribution(s)</title></rect>
+<rect x="278" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-25: 0 contribution(s)</title></rect>
+<rect x="278" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-26: 0 contribution(s)</title></rect>
+<rect x="278" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-27: 0 contribution(s)</title></rect>
+<rect x="278" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-02-28: 0 contribution(s)</title></rect>
+<text x="294" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Mar</text>
+<rect x="294" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-01: 0 contribution(s)</title></rect>
+<rect x="294" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-02: 0 contribution(s)</title></rect>
+<rect x="294" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-03: 0 contribution(s)</title></rect>
+<rect x="294" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-04: 0 contribution(s)</title></rect>
+<rect x="294" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-05: 0 contribution(s)</title></rect>
+<rect x="294" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-06: 0 contribution(s)</title></rect>
+<rect x="294" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-07: 0 contribution(s)</title></rect>
+<rect x="310" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-08: 0 contribution(s)</title></rect>
+<rect x="310" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-09: 0 contribution(s)</title></rect>
+<rect x="310" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-10: 0 contribution(s)</title></rect>
+<rect x="310" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-11: 0 contribution(s)</title></rect>
+<rect x="310" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-12: 0 contribution(s)</title></rect>
+<rect x="310" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-13: 0 contribution(s)</title></rect>
+<rect x="310" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-14: 0 contribution(s)</title></rect>
+<rect x="326" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-15: 0 contribution(s)</title></rect>
+<rect x="326" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-16: 0 contribution(s)</title></rect>
+<rect x="326" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-17: 0 contribution(s)</title></rect>
+<rect x="326" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-18: 0 contribution(s)</title></rect>
+<rect x="326" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-19: 0 contribution(s)</title></rect>
+<rect x="326" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-20: 0 contribution(s)</title></rect>
+<rect x="326" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-21: 0 contribution(s)</title></rect>
+<rect x="342" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-22: 0 contribution(s)</title></rect>
+<rect x="342" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-23: 0 contribution(s)</title></rect>
+<rect x="342" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-24: 0 contribution(s)</title></rect>
+<rect x="342" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-25: 0 contribution(s)</title></rect>
+<rect x="342" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-26: 0 contribution(s)</title></rect>
+<rect x="342" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-27: 0 contribution(s)</title></rect>
+<rect x="342" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-28: 0 contribution(s)</title></rect>
+<text x="358" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Apr</text>
+<rect x="358" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-29: 0 contribution(s)</title></rect>
+<rect x="358" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-30: 0 contribution(s)</title></rect>
+<rect x="358" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-03-31: 0 contribution(s)</title></rect>
+<rect x="358" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-01: 0 contribution(s)</title></rect>
+<rect x="358" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-02: 0 contribution(s)</title></rect>
+<rect x="358" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-03: 0 contribution(s)</title></rect>
+<rect x="358" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-04: 0 contribution(s)</title></rect>
+<rect x="374" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-05: 0 contribution(s)</title></rect>
+<rect x="374" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-06: 0 contribution(s)</title></rect>
+<rect x="374" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-07: 0 contribution(s)</title></rect>
+<rect x="374" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-08: 0 contribution(s)</title></rect>
+<rect x="374" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-09: 0 contribution(s)</title></rect>
+<rect x="374" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-10: 0 contribution(s)</title></rect>
+<rect x="374" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-11: 0 contribution(s)</title></rect>
+<rect x="390" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-12: 0 contribution(s)</title></rect>
+<rect x="390" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-13: 0 contribution(s)</title></rect>
+<rect x="390" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-14: 0 contribution(s)</title></rect>
+<rect x="390" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-15: 0 contribution(s)</title></rect>
+<rect x="390" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-16: 0 contribution(s)</title></rect>
+<rect x="390" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-17: 0 contribution(s)</title></rect>
+<rect x="390" y="282" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-04-18: 5 contribution(s)</title></rect>
+<rect x="406" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-19: 0 contribution(s)</title></rect>
+<rect x="406" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-20: 0 contribution(s)</title></rect>
+<rect x="406" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-21: 0 contribution(s)</title></rect>
+<rect x="406" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-22: 0 contribution(s)</title></rect>
+<rect x="406" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-23: 0 contribution(s)</title></rect>
+<rect x="406" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-24: 0 contribution(s)</title></rect>
+<rect x="406" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-25: 0 contribution(s)</title></rect>
+<text x="422" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">May</text>
+<rect x="422" y="186" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-04-26: 1 contribution(s)</title></rect>
+<rect x="422" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-27: 0 contribution(s)</title></rect>
+<rect x="422" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-28: 0 contribution(s)</title></rect>
+<rect x="422" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-04-29: 0 contribution(s)</title></rect>
+<rect x="422" y="250" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-04-30: 1 contribution(s)</title></rect>
+<rect x="422" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-01: 0 contribution(s)</title></rect>
+<rect x="422" y="282" width="12" height="12" rx="2.5" fill="#26A641"><title>2026-05-02: 7 contribution(s)</title></rect>
+<rect x="438" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-03: 0 contribution(s)</title></rect>
+<rect x="438" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-04: 0 contribution(s)</title></rect>
+<rect x="438" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-05: 0 contribution(s)</title></rect>
+<rect x="438" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-06: 0 contribution(s)</title></rect>
+<rect x="438" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-07: 0 contribution(s)</title></rect>
+<rect x="438" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-08: 0 contribution(s)</title></rect>
+<rect x="438" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-09: 0 contribution(s)</title></rect>
+<rect x="454" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-10: 0 contribution(s)</title></rect>
+<rect x="454" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-11: 0 contribution(s)</title></rect>
+<rect x="454" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-12: 0 contribution(s)</title></rect>
+<rect x="454" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-13: 0 contribution(s)</title></rect>
+<rect x="454" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-14: 0 contribution(s)</title></rect>
+<rect x="454" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-15: 0 contribution(s)</title></rect>
+<rect x="454" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-16: 0 contribution(s)</title></rect>
+<rect x="470" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-17: 0 contribution(s)</title></rect>
+<rect x="470" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-18: 0 contribution(s)</title></rect>
+<rect x="470" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-19: 0 contribution(s)</title></rect>
+<rect x="470" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-20: 0 contribution(s)</title></rect>
+<rect x="470" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-21: 0 contribution(s)</title></rect>
+<rect x="470" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-22: 0 contribution(s)</title></rect>
+<rect x="470" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-23: 0 contribution(s)</title></rect>
+<rect x="486" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-24: 0 contribution(s)</title></rect>
+<rect x="486" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-25: 0 contribution(s)</title></rect>
+<rect x="486" y="218" width="12" height="12" rx="2.5" fill="#26A641"><title>2026-05-26: 8 contribution(s)</title></rect>
+<rect x="486" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-27: 0 contribution(s)</title></rect>
+<rect x="486" y="250" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-05-28: 14 contribution(s)</title></rect>
+<rect x="486" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-29: 0 contribution(s)</title></rect>
+<rect x="486" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-30: 0 contribution(s)</title></rect>
+<text x="502" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jun</text>
+<rect x="502" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-05-31: 0 contribution(s)</title></rect>
+<rect x="502" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-01: 0 contribution(s)</title></rect>
+<rect x="502" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-02: 0 contribution(s)</title></rect>
+<rect x="502" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-03: 0 contribution(s)</title></rect>
+<rect x="502" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-04: 0 contribution(s)</title></rect>
+<rect x="502" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-05: 0 contribution(s)</title></rect>
+<rect x="502" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-06: 0 contribution(s)</title></rect>
+<rect x="518" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-07: 0 contribution(s)</title></rect>
+<rect x="518" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-08: 0 contribution(s)</title></rect>
+<rect x="518" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-09: 0 contribution(s)</title></rect>
+<rect x="518" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-10: 0 contribution(s)</title></rect>
+<rect x="518" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-11: 0 contribution(s)</title></rect>
+<rect x="518" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-12: 0 contribution(s)</title></rect>
+<rect x="518" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-13: 0 contribution(s)</title></rect>
+<rect x="534" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-14: 0 contribution(s)</title></rect>
+<rect x="534" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-15: 0 contribution(s)</title></rect>
+<rect x="534" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-16: 0 contribution(s)</title></rect>
+<rect x="534" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-17: 0 contribution(s)</title></rect>
+<rect x="534" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-18: 0 contribution(s)</title></rect>
+<rect x="534" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-19: 0 contribution(s)</title></rect>
+<rect x="534" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-20: 0 contribution(s)</title></rect>
+<rect x="550" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-21: 0 contribution(s)</title></rect>
+<rect x="550" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-22: 0 contribution(s)</title></rect>
+<rect x="550" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-23: 0 contribution(s)</title></rect>
+<rect x="550" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-24: 0 contribution(s)</title></rect>
+<rect x="550" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-25: 0 contribution(s)</title></rect>
+<rect x="550" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-26: 0 contribution(s)</title></rect>
+<rect x="550" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-27: 0 contribution(s)</title></rect>
+<text x="566" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jul</text>
+<rect x="566" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-28: 0 contribution(s)</title></rect>
+<rect x="566" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-29: 0 contribution(s)</title></rect>
+<rect x="566" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-06-30: 0 contribution(s)</title></rect>
+<rect x="566" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-01: 0 contribution(s)</title></rect>
+<rect x="566" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-02: 0 contribution(s)</title></rect>
+<rect x="566" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-03: 0 contribution(s)</title></rect>
+<rect x="566" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-04: 0 contribution(s)</title></rect>
+<rect x="582" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-05: 0 contribution(s)</title></rect>
+<rect x="582" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-06: 0 contribution(s)</title></rect>
+<rect x="582" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-07: 0 contribution(s)</title></rect>
+<rect x="582" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-08: 0 contribution(s)</title></rect>
+<rect x="582" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-09: 0 contribution(s)</title></rect>
+<rect x="582" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-10: 0 contribution(s)</title></rect>
+<rect x="582" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-11: 0 contribution(s)</title></rect>
+<rect x="598" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-12: 0 contribution(s)</title></rect>
+<rect x="598" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-13: 0 contribution(s)</title></rect>
+<rect x="598" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-14: 0 contribution(s)</title></rect>
+<rect x="598" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-15: 0 contribution(s)</title></rect>
+<rect x="598" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-16: 0 contribution(s)</title></rect>
+<rect x="598" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-17: 0 contribution(s)</title></rect>
+<rect x="598" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-18: 0 contribution(s)</title></rect>
+<rect x="614" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-19: 0 contribution(s)</title></rect>
+<rect x="614" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-20: 0 contribution(s)</title></rect>
+<rect x="614" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-21: 0 contribution(s)</title></rect>
+<rect x="614" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-22: 0 contribution(s)</title></rect>
+<rect x="614" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-23: 0 contribution(s)</title></rect>
+<rect x="614" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-24: 0 contribution(s)</title></rect>
+<rect x="614" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-25: 0 contribution(s)</title></rect>
+<text x="630" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Aug</text>
+<rect x="630" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-26: 0 contribution(s)</title></rect>
+<rect x="630" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-27: 0 contribution(s)</title></rect>
+<rect x="630" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-28: 0 contribution(s)</title></rect>
+<rect x="630" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-29: 0 contribution(s)</title></rect>
+<rect x="630" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-30: 0 contribution(s)</title></rect>
+<rect x="630" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-07-31: 0 contribution(s)</title></rect>
+<rect x="630" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-01: 0 contribution(s)</title></rect>
+<rect x="646" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-02: 0 contribution(s)</title></rect>
+<rect x="646" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-03: 0 contribution(s)</title></rect>
+<rect x="646" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-04: 0 contribution(s)</title></rect>
+<rect x="646" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-05: 0 contribution(s)</title></rect>
+<rect x="646" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-06: 0 contribution(s)</title></rect>
+<rect x="646" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-07: 0 contribution(s)</title></rect>
+<rect x="646" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-08: 0 contribution(s)</title></rect>
+<rect x="662" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-09: 0 contribution(s)</title></rect>
+<rect x="662" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-10: 0 contribution(s)</title></rect>
+<rect x="662" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-11: 0 contribution(s)</title></rect>
+<rect x="662" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-12: 0 contribution(s)</title></rect>
+<rect x="662" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-13: 0 contribution(s)</title></rect>
+<rect x="662" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-14: 0 contribution(s)</title></rect>
+<rect x="662" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-15: 0 contribution(s)</title></rect>
+<rect x="678" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-16: 0 contribution(s)</title></rect>
+<rect x="678" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-17: 0 contribution(s)</title></rect>
+<rect x="678" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-18: 0 contribution(s)</title></rect>
+<rect x="678" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-19: 0 contribution(s)</title></rect>
+<rect x="678" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-20: 0 contribution(s)</title></rect>
+<rect x="678" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-21: 0 contribution(s)</title></rect>
+<rect x="678" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-22: 0 contribution(s)</title></rect>
+<rect x="694" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-23: 0 contribution(s)</title></rect>
+<rect x="694" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-24: 0 contribution(s)</title></rect>
+<rect x="694" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-25: 0 contribution(s)</title></rect>
+<rect x="694" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-26: 0 contribution(s)</title></rect>
+<rect x="694" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-27: 0 contribution(s)</title></rect>
+<rect x="694" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-28: 0 contribution(s)</title></rect>
+<rect x="694" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-29: 0 contribution(s)</title></rect>
+<text x="710" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Sep</text>
+<rect x="710" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-30: 0 contribution(s)</title></rect>
+<rect x="710" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-08-31: 0 contribution(s)</title></rect>
+<rect x="710" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-01: 0 contribution(s)</title></rect>
+<rect x="710" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-02: 0 contribution(s)</title></rect>
+<rect x="710" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-03: 0 contribution(s)</title></rect>
+<rect x="710" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-04: 0 contribution(s)</title></rect>
+<rect x="710" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-05: 0 contribution(s)</title></rect>
+<rect x="726" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-06: 0 contribution(s)</title></rect>
+<rect x="726" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-07: 0 contribution(s)</title></rect>
+<rect x="726" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-08: 0 contribution(s)</title></rect>
+<rect x="726" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-09: 0 contribution(s)</title></rect>
+<rect x="726" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-10: 0 contribution(s)</title></rect>
+<rect x="726" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-11: 0 contribution(s)</title></rect>
+<rect x="726" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-12: 0 contribution(s)</title></rect>
+<rect x="742" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-13: 0 contribution(s)</title></rect>
+<rect x="742" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-14: 0 contribution(s)</title></rect>
+<rect x="742" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-15: 0 contribution(s)</title></rect>
+<rect x="742" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-16: 0 contribution(s)</title></rect>
+<rect x="742" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-17: 0 contribution(s)</title></rect>
+<rect x="742" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-18: 0 contribution(s)</title></rect>
+<rect x="742" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-19: 0 contribution(s)</title></rect>
+<rect x="758" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-20: 0 contribution(s)</title></rect>
+<rect x="758" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-21: 0 contribution(s)</title></rect>
+<rect x="758" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-22: 0 contribution(s)</title></rect>
+<rect x="758" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-23: 0 contribution(s)</title></rect>
+<rect x="758" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-24: 0 contribution(s)</title></rect>
+<rect x="758" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-25: 0 contribution(s)</title></rect>
+<rect x="758" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-26: 0 contribution(s)</title></rect>
+<text x="774" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Oct</text>
+<rect x="774" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-27: 0 contribution(s)</title></rect>
+<rect x="774" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-28: 0 contribution(s)</title></rect>
+<rect x="774" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-29: 0 contribution(s)</title></rect>
+<rect x="774" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-09-30: 0 contribution(s)</title></rect>
+<rect x="774" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-01: 0 contribution(s)</title></rect>
+<rect x="774" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-02: 0 contribution(s)</title></rect>
+<rect x="774" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-03: 0 contribution(s)</title></rect>
+<rect x="790" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-04: 0 contribution(s)</title></rect>
+<rect x="790" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-05: 0 contribution(s)</title></rect>
+<rect x="790" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-06: 0 contribution(s)</title></rect>
+<rect x="790" y="234" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-10-07: 3 contribution(s)</title></rect>
+<rect x="790" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-08: 0 contribution(s)</title></rect>
+<rect x="790" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-09: 0 contribution(s)</title></rect>
+<rect x="790" y="282" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-10-10: 1 contribution(s)</title></rect>
+<rect x="806" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-11: 0 contribution(s)</title></rect>
+<rect x="806" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-12: 0 contribution(s)</title></rect>
+<rect x="806" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-13: 0 contribution(s)</title></rect>
+<rect x="806" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-14: 0 contribution(s)</title></rect>
+<rect x="806" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-15: 0 contribution(s)</title></rect>
+<rect x="806" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-16: 0 contribution(s)</title></rect>
+<rect x="806" y="282" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-10-17: 1 contribution(s)</title></rect>
+<rect x="822" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-18: 0 contribution(s)</title></rect>
+<rect x="822" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-19: 0 contribution(s)</title></rect>
+<rect x="822" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-20: 0 contribution(s)</title></rect>
+<rect x="822" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-21: 0 contribution(s)</title></rect>
+<rect x="822" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-22: 0 contribution(s)</title></rect>
+<rect x="822" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-23: 0 contribution(s)</title></rect>
+<rect x="822" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-24: 0 contribution(s)</title></rect>
+<rect x="838" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-25: 0 contribution(s)</title></rect>
+<rect x="838" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-26: 0 contribution(s)</title></rect>
+<rect x="838" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-27: 0 contribution(s)</title></rect>
+<rect x="838" y="234" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-28: 0 contribution(s)</title></rect>
+<rect x="838" y="250" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-29: 0 contribution(s)</title></rect>
+<rect x="838" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-30: 0 contribution(s)</title></rect>
+<rect x="838" y="282" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-10-31: 0 contribution(s)</title></rect>
+<text x="854" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Nov</text>
+<rect x="854" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-01: 0 contribution(s)</title></rect>
+<rect x="854" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-02: 0 contribution(s)</title></rect>
+<rect x="854" y="218" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-03: 2 contribution(s)</title></rect>
+<rect x="854" y="234" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-04: 1 contribution(s)</title></rect>
+<rect x="854" y="250" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-05: 2 contribution(s)</title></rect>
+<rect x="854" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-06: 0 contribution(s)</title></rect>
+<rect x="854" y="282" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-07: 2 contribution(s)</title></rect>
+<rect x="870" y="186" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-08: 0 contribution(s)</title></rect>
+<rect x="870" y="202" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-09: 0 contribution(s)</title></rect>
+<rect x="870" y="218" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-10: 3 contribution(s)</title></rect>
+<rect x="870" y="234" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-11: 1 contribution(s)</title></rect>
+<rect x="870" y="250" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-12: 4 contribution(s)</title></rect>
+<rect x="870" y="266" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-13: 0 contribution(s)</title></rect>
+<rect x="870" y="282" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-14: 3 contribution(s)</title></rect>
+<rect x="886" y="186" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-15: 1 contribution(s)</title></rect>
+<rect x="886" y="202" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-16: 4 contribution(s)</title></rect>
+<rect x="886" y="218" width="12" height="12" rx="2.5" fill="#0D1117" stroke="#21262D" stroke-width="1"><title>2026-11-17: 0 contribution(s)</title></rect>
+<rect x="886" y="234" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-18: 13 contribution(s)</title></rect>
+<rect x="886" y="250" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-19: 4 contribution(s)</title></rect>
+<rect x="886" y="266" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-20: 4 contribution(s)</title></rect>
+<rect x="886" y="282" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-21: 19 contribution(s)</title></rect>
+<rect x="902" y="186" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-22: 11 contribution(s)</title></rect>
+<rect x="902" y="202" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-23: 4 contribution(s)</title></rect>
+<rect x="902" y="218" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-24: 3 contribution(s)</title></rect>
+<rect x="902" y="234" width="12" height="12" rx="2.5" fill="#0E4429"><title>2026-11-25: 2 contribution(s)</title></rect>
+<rect x="902" y="250" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-26: 13 contribution(s)</title></rect>
+<rect x="902" y="266" width="12" height="12" rx="2.5" fill="#26A641"><title>2026-11-27: 6 contribution(s)</title></rect>
+<rect x="902" y="282" width="12" height="12" rx="2.5" fill="#006D32"><title>2026-11-28: 3 contribution(s)</title></rect>
+<text x="918" y="175" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec</text>
+<rect x="918" y="186" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-29: 53 contribution(s)</title></rect>
+<rect x="918" y="202" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-30: 12 contribution(s)</title></rect>
+<rect x="918" y="218" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-12-01: 22 contribution(s)</title></rect>
+<rect x="918" y="234" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-12-02: 24 contribution(s)</title></rect>
+<text x="86" y="314" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Peak day: Nov 29, 2026 (53 contributions)</text>
+<text x="796" y="314" fill="#8B949E" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Less</text>
+<rect x="804" y="304" width="11" height="11" rx="2" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+<rect x="820" y="304" width="11" height="11" rx="2" fill="#0E4429"/>
+<rect x="836" y="304" width="11" height="11" rx="2" fill="#006D32"/>
+<rect x="852" y="304" width="11" height="11" rx="2" fill="#26A641"/>
+<rect x="868" y="304" width="11" height="11" rx="2" fill="#39D353"/>
+<text x="888" y="314" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">More</text>
+<rect x="32" y="344" width="458" height="240" rx="12" fill="#161B22" stroke="#30363D"/>
+<text x="52" y="370" fill="#E6EDF3" font-size="14" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Monthly Contributions</text>
+<text x="470" y="370" fill="#8B949E" font-size="11" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Last 12 months</text>
+<line x1="76" y1="540" x2="470" y2="540" stroke="#21262D" stroke-width="1"/>
+<text x="68" y="544" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">0</text>
+<line x1="76" y1="469" x2="470" y2="469" stroke="#21262D" stroke-width="1"/>
+<text x="68" y="473" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">85</text>
+<line x1="76" y1="398" x2="470" y2="398" stroke="#21262D" stroke-width="1"/>
+<text x="68" y="402" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">170</text>
+<rect x="82.4167" y="530.812" width="20" height="9.18824" rx="3" fill="#26A641"/>
+<text x="92.4167" y="525.812" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">11</text>
+<text x="92.4167" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jan</text>
+<rect x="115.25" y="538" width="20" height="2" rx="1" fill="#21262D"/>
+<text x="125.25" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Feb</text>
+<rect x="148.083" y="538" width="20" height="2" rx="1" fill="#21262D"/>
+<text x="158.083" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Mar</text>
+<rect x="180.917" y="534.153" width="20" height="5.84706" rx="3" fill="#26A641"/>
+<text x="190.917" y="529.153" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">7</text>
+<text x="190.917" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Apr</text>
+<rect x="213.75" y="515.776" width="20" height="24.2235" rx="3" fill="#26A641"/>
+<text x="223.75" y="510.776" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">29</text>
+<text x="223.75" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">May</text>
+<rect x="246.583" y="538" width="20" height="2" rx="1" fill="#21262D"/>
+<text x="256.583" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jun</text>
+<rect x="279.417" y="538" width="20" height="2" rx="1" fill="#21262D"/>
+<text x="289.417" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jul</text>
+<rect x="312.25" y="538" width="20" height="2" rx="1" fill="#21262D"/>
+<text x="322.25" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Aug</text>
+<rect x="345.083" y="538" width="20" height="2" rx="1" fill="#21262D"/>
+<text x="355.083" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Sep</text>
+<rect x="377.917" y="535.824" width="20" height="4.17647" rx="3" fill="#26A641"/>
+<text x="387.917" y="530.824" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">5</text>
+<text x="387.917" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Oct</text>
+<rect x="410.75" y="398" width="20" height="142" rx="3" fill="#39D353"/>
+<text x="420.75" y="393" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">170</text>
+<text x="420.75" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Nov</text>
+<rect x="443.583" y="501.576" width="20" height="38.4235" rx="3" fill="#26A641"/>
+<text x="453.583" y="496.576" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">46</text>
+<text x="453.583" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec</text>
+<defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/><stop offset="100%" stop-color="#00E5FF" stop-opacity="0.0"/></linearGradient></defs>
+<rect x="510" y="344" width="458" height="240" rx="12" fill="#161B22" stroke="#30363D"/>
+<text x="530" y="370" fill="#E6EDF3" font-size="14" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Activity Trend</text>
+<text x="948" y="370" fill="#8B949E" font-size="11" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Weekly totals (53w)</text>
+<line x1="554" y1="540" x2="948" y2="540" stroke="#21262D" stroke-width="1"/>
+<text x="546" y="544" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">0</text>
+<line x1="554" y1="469" x2="948" y2="469" stroke="#21262D" stroke-width="1"/>
+<text x="546" y="473" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">56</text>
+<line x1="554" y1="398" x2="948" y2="398" stroke="#21262D" stroke-width="1"/>
+<text x="546" y="402" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">111</text>
+<path d="M 554.0,540.0 L 554.0,540.0 L 561.6,540.0 L 569.2,540.0 L 576.7,534.9 L 584.3,538.7 L 591.9,525.9 L 599.5,540.0 L 607.0,540.0 L 614.6,540.0 L 622.2,540.0 L 629.8,540.0 L 637.3,540.0 L 644.9,540.0 L 652.5,540.0 L 660.1,540.0 L 667.7,540.0 L 675.2,540.0 L 682.8,540.0 L 690.4,540.0 L 698.0,533.6 L 705.5,540.0 L 713.1,528.5 L 720.7,540.0 L 728.3,540.0 L 735.8,540.0 L 743.4,511.9 L 751.0,540.0 L 758.6,540.0 L 766.2,540.0 L 773.7,540.0 L 781.3,540.0 L 788.9,540.0 L 796.5,540.0 L 804.0,540.0 L 811.6,540.0 L 819.2,540.0 L 826.8,540.0 L 834.3,540.0 L 841.9,540.0 L 849.5,540.0 L 857.1,540.0 L 864.7,540.0 L 872.2,540.0 L 879.8,540.0 L 887.4,534.9 L 895.0,538.7 L 902.5,540.0 L 910.1,540.0 L 917.7,531.0 L 925.3,525.9 L 932.8,482.4 L 940.4,486.3 L 948.0,398.0 L 948.0,540.0 Z" fill="url(#trendFill)"/>
+<polyline fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="554.0,540.0 561.6,540.0 569.2,540.0 576.7,534.9 584.3,538.7 591.9,525.9 599.5,540.0 607.0,540.0 614.6,540.0 622.2,540.0 629.8,540.0 637.3,540.0 644.9,540.0 652.5,540.0 660.1,540.0 667.7,540.0 675.2,540.0 682.8,540.0 690.4,540.0 698.0,533.6 705.5,540.0 713.1,528.5 720.7,540.0 728.3,540.0 735.8,540.0 743.4,511.9 751.0,540.0 758.6,540.0 766.2,540.0 773.7,540.0 781.3,540.0 788.9,540.0 796.5,540.0 804.0,540.0 811.6,540.0 819.2,540.0 826.8,540.0 834.3,540.0 841.9,540.0 849.5,540.0 857.1,540.0 864.7,540.0 872.2,540.0 879.8,540.0 887.4,534.9 895.0,538.7 902.5,540.0 910.1,540.0 917.7,531.0 925.3,525.9 932.8,482.4 940.4,486.3 948.0,398.0"/>
+<circle cx="948.0" cy="398.0" r="4" fill="#00E5FF" stroke="#0D1117" stroke-width="1.5"/>
+<text x="940" y="408" fill="#00E5FF" font-size="10" font-weight="600" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Peak: 111/wk (Nov 29)</text>
+<text x="554" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec 2025</text>
+<text x="751" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jun 2026</text>
+<text x="948" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec 2026</text>
+<rect x="32" y="600" width="936" height="96" rx="12" fill="#161B22" stroke="#30363D"/>
+<text x="52" y="626" fill="#E6EDF3" font-size="14" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Streak Milestones</text>
+<text x="948" y="626" fill="#8B949E" font-size="12" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">1 / 6 achieved · Next: 30d (15/30)</text>
+<rect x="52" y="640" width="139" height="42" rx="8" fill="#0D1117" stroke="#00E5FF"/>
+<text x="64" y="658" fill="#E6EDF3" font-size="11" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">7-Day Streak</text>
+<text x="64" y="673" fill="#39D353" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Earned Nov 24, 2026</text>
+<rect x="203" y="640" width="139" height="42" rx="8" fill="#0D1117" stroke="#21262D"/>
+<text x="215" y="658" fill="#8B949E" font-size="11" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">30-Day Streak</text>
+<text x="215" y="673" fill="#388BFD" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">15 / 30 days</text>
+<rect x="354" y="640" width="139" height="42" rx="8" fill="#0D1117" stroke="#21262D"/>
+<text x="366" y="658" fill="#8B949E" font-size="11" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">60-Day Streak</text>
+<text x="366" y="673" fill="#6E7681" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Locked</text>
+<rect x="505" y="640" width="139" height="42" rx="8" fill="#0D1117" stroke="#21262D"/>
+<text x="517" y="658" fill="#8B949E" font-size="11" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">90-Day Streak</text>
+<text x="517" y="673" fill="#6E7681" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Locked</text>
+<rect x="656" y="640" width="139" height="42" rx="8" fill="#0D1117" stroke="#21262D"/>
+<text x="668" y="658" fill="#8B949E" font-size="11" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">180-Day Streak</text>
+<text x="668" y="673" fill="#6E7681" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Locked</text>
+<rect x="807" y="640" width="139" height="42" rx="8" fill="#0D1117" stroke="#21262D"/>
+<text x="819" y="658" fill="#8B949E" font-size="11" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">365-Day Streak</text>
+<text x="819" y="673" fill="#6E7681" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Locked</text>
 </svg>

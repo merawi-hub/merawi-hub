@@ -1,4 +1,4 @@
-﻿
+
 name: GitHub Activity Tracker
 
 on:
@@ -11,9 +11,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: github-activity-tracker
+  cancel-in-progress: false
+
 jobs:
   update-streak:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -37,6 +42,11 @@ jobs:
       - name: Generate contribution dashboard
         run: |
           python scripts/streak_dashboard.py
+
+      - name: Clean up temporary activity file
+        if: always()
+        run: |
+          rm -f activity.json
 
       - name: Commit updated streak history
         run: |

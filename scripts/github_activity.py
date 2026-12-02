@@ -2,6 +2,7 @@
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta
@@ -11,6 +12,9 @@ from zoneinfo import ZoneInfo
 GITHUB_USERNAME = "merawi-hub"
 TIMEZONE = "Africa/Addis_Ababa"
 GRAPHQL_URL = "https://api.github.com/graphql"
+MAX_RETRIES = 3
+RETRY_BACKOFF_SECONDS = 2.0
+RETRYABLE_STATUS_CODES = {429, 500, 502, 503, 504}
 
 
 QUERY = """
@@ -60,30 +64,74 @@ def fetch_github_activity():
         "variables": variables
     }
 
-    request = urllib.request.Request(
-        GRAPHQL_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Content-Type": "application/json",
-            "User-Agent": "Merawi-Streak-Dashboard"
-        },
-        method="POST"
-    )
+    payload_bytes = json.dumps(payload).encode("utf-8")
 
-    try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            result = json.loads(response.read().decode("utf-8"))
+    result = None
+    for attempt in range(1, MAX_RETRIES + 1):
+        request = urllib.request.Request(
+            GRAPHQL_URL,
+            data=payload_bytes,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+                "User-Agent": "Merawi-Streak-Dashboard",
+            },
+            method="POST",
+        )
 
-    except urllib.error.HTTPError as error:
-        raise RuntimeError(
-            f"GitHub API returned HTTP {error.code}."
-        ) from error
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                raw_body = response.read().decode("utf-8")
+                result = json.loads(raw_body)
+                break
 
-    except urllib.error.URLError as error:
-        raise RuntimeError(
-            f"Could not connect to GitHub API: {error.reason}"
-        ) from error
+        except urllib.error.HTTPError as error:
+            body_preview = ""
+            try:
+                body_preview = error.read().decode("utf-8", errors="replace").strip()
+            except Exception:
+                body_preview = ""
+
+            if error.code in RETRYABLE_STATUS_CODES and attempt < MAX_RETRIES:
+                retry_after = error.headers.get("Retry-After") if error.headers else None
+                delay = (
+                    float(retry_after)
+                    if retry_after and retry_after.isdigit()
+                    else RETRY_BACKOFF_SECONDS * attempt
+                )
+                print(
+                    f"GitHub API HTTP {error.code}; retrying in {delay:.1f}s "
+                    f"(attempt {attempt}/{MAX_RETRIES})...",
+                    file=sys.stderr,
+                )
+                time.sleep(min(delay, 30.0))
+                continue
+
+            detail = f" - {body_preview[:200]}" if body_preview else ""
+            raise RuntimeError(
+                f"GitHub API returned HTTP {error.code}{detail}"
+            ) from error
+
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt < MAX_RETRIES:
+                delay = RETRY_BACKOFF_SECONDS * attempt
+                print(
+                    f"Network error ({error}); retrying in {delay:.1f}s "
+                    f"(attempt {attempt}/{MAX_RETRIES})...",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+                continue
+
+            reason = getattr(error, "reason", error)
+            raise RuntimeError(
+                f"Could not connect to GitHub API: {reason}"
+            ) from error
+
+        except json.JSONDecodeError as error:
+            raise RuntimeError(
+                f"GitHub API returned invalid JSON: {error}"
+            ) from error
 
     if result.get("errors"):
         messages = [

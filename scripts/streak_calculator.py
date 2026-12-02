@@ -10,16 +10,26 @@ MILESTONES = [7, 30, 60, 90, 180, 365]
 
 
 def load_json(path):
-    with open(path, "r", encoding="utf-8") as file:
-        return json.load(file)
+    file_path = Path(path)
+    if not file_path.exists():
+        raise FileNotFoundError(f"JSON file not found: {file_path}")
+    try:
+        with open(file_path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except json.JSONDecodeError as error:
+        raise ValueError(f"Invalid JSON in {file_path}: {error}") from error
 
 
 def save_json(path, data):
-    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    target_path = Path(path)
+    target_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target_path.with_suffix(f"{target_path.suffix}.tmp")
 
-    with open(path, "w", encoding="utf-8") as file:
+    with open(tmp_path, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=2, ensure_ascii=False)
         file.write("\n")
+
+    tmp_path.replace(target_path)
 
 
 def normalize_activity(activity):
@@ -189,10 +199,13 @@ def update_history(activity_file, history_file):
     if not isinstance(previous_activity, dict):
         previous_activity = {}
 
-    merged_activity = {
-        str(day): int(count)
-        for day, count in previous_activity.items()
-    }
+    merged_activity = {}
+    for day, count in previous_activity.items():
+        parsed_day = date.fromisoformat(str(day))
+        parsed_count = int(count)
+        if parsed_count < 0:
+            raise ValueError(f"Negative historical contribution count for {day}.")
+        merged_activity[parsed_day.isoformat()] = parsed_count
 
     # New API data updates matching dates and adds new dates.
     merged_activity.update(latest_activity)
@@ -235,23 +248,29 @@ def update_history(activity_file, history_file):
             earned.append(achievement)
             existing_keys.add(key)
 
-    # Preserve existing streak records and add newly discovered periods.
+    # Preserve existing streak records and update/add discovered periods.
     old_periods = history.get("streak_history", [])
     if not isinstance(old_periods, list):
         old_periods = []
 
-    period_keys = {
-        (item.get("start_date"), item.get("end_date"))
-        for item in old_periods
-        if isinstance(item, dict)
-    }
+    periods_by_start = {}
+    for item in old_periods:
+        if isinstance(item, dict) and item.get("start_date"):
+            periods_by_start[item["start_date"]] = dict(item)
 
     for period in find_streak_periods(merged_activity):
-        key = (period["start_date"], period["end_date"])
+        start_key = period["start_date"]
+        existing = periods_by_start.get(start_key)
+        if existing is None or (
+            period["end_date"] >= str(existing.get("end_date", ""))
+            and int(period["days"]) >= int(existing.get("days", 0))
+        ):
+            periods_by_start[start_key] = period
 
-        if key not in period_keys:
-            old_periods.append(period)
-            period_keys.add(key)
+    merged_periods = sorted(
+        periods_by_start.values(),
+        key=lambda item: (item.get("start_date", ""), item.get("end_date", "")),
+    )
 
     history.update({
         "username": activity.get(
@@ -266,7 +285,7 @@ def update_history(activity_file, history_file):
         "last_contribution_date": last_contribution,
         "daily_contributions": merged_activity,
         "earned_milestones": earned,
-        "streak_history": old_periods,
+        "streak_history": merged_periods,
         "last_updated": datetime.now(TIMEZONE).isoformat()
     })
 
