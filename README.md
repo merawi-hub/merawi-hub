@@ -2,7 +2,7 @@
 
 <img src="./assets/hero-banner.svg" alt="Merawi Ayele - Software Engineer" width="100%" />
 
-![Profile Views](https://komarev.com/ghpvc/?username=merawi-hub&color=00E5FF&style=flat-square&label=PROFILE+VIEWS)
+[![Profile Views](https://komarev.com/ghpvc/?username=merawi-hub&color=00E5FF&style=flat-square&label=PROFILE+VIEWS)](https://merawi-hub.github.io/merawi-hub/)
 
 </div>
 
