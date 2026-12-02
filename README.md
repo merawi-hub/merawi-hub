@@ -43,11 +43,6 @@ Tools:         Git · GitHub · DBeaver
   <img src="./assets/streak-dashboard.svg" alt="GitHub Activity Dashboard" width="100%" />
 </div>
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=merawi-hub&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00E5FF&icon_color=00E5FF&text_color=E6EDF3&count_private=true" width="54%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=merawi-hub&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00E5FF&text_color=E6EDF3&langs_count=6" width="42%" />
-</div>
-
 ---
 
 <div align="center">
