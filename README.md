@@ -108,6 +108,17 @@ A personal portfolio showcasing my software engineering skills, projects, and de
 
 
 
+
+---
+
+## 📊 GitHub Activity Dashboard
+
+<div align="center">
+  <img src="./assets/streak-dashboard.svg" alt="GitHub Activity Dashboard" width="100%" />
+</div>
+
+
+
 ## 📊 GitHub Stats
 
 ![Merawi's GitHub Stats](https://github-readme-stats.vercel.app/api?username=merawi-hub&show_icons=true&theme=tokyonight)  
