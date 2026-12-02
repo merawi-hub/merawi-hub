@@ -4,6 +4,13 @@ name: GitHub Activity Tracker
 on:
   workflow_dispatch:
 
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "data/streak-history.json"
+      - "assets/streak-dashboard.svg"
+
   schedule:
     # Run every 5 minutes (includes 00:15 Ethiopia time / UTC+3)
     - cron: "*/5 * * * *"
