@@ -5,7 +5,7 @@
 <text x="32" y="74" fill="#8B949E" font-size="12" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@merawi-hub · Dec 3, 2025 – Dec 2, 2026 · 38 active days · Africa/Addis_Ababa</text>
 <rect x="500" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
 <text x="514" y="52" fill="#8B949E" font-size="10" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">TOTAL (365D)</text>
-<text x="514" y="78" fill="#39D353" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">273</text>
+<text x="514" y="78" fill="#39D353" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">282</text>
 <rect x="660" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
 <text x="674" y="52" fill="#8B949E" font-size="10" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">CURRENT STREAK</text>
 <text x="674" y="78" fill="#00E5FF" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">15 days</text>
@@ -15,7 +15,7 @@
 <line x1="32" y1="108" x2="968" y2="108" stroke="#30363D" stroke-width="1"/>
 <rect x="32" y="124" width="936" height="204" rx="12" fill="#161B22" stroke="#30363D"/>
 <text x="52" y="150" fill="#E6EDF3" font-size="14" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Contribution Heatmap</text>
-<text x="948" y="150" fill="#8B949E" font-size="12" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">273 contributions in the last 365 days</text>
+<text x="948" y="150" fill="#8B949E" font-size="12" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">282 contributions in the last 365 days</text>
 <text x="52" y="212" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Mon</text>
 <text x="52" y="244" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Wed</text>
 <text x="52" y="276" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Fri</text>
@@ -396,7 +396,7 @@
 <rect x="918" y="186" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-29: 53 contribution(s)</title></rect>
 <rect x="918" y="202" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-11-30: 12 contribution(s)</title></rect>
 <rect x="918" y="218" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-12-01: 22 contribution(s)</title></rect>
-<rect x="918" y="234" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-12-02: 24 contribution(s)</title></rect>
+<rect x="918" y="234" width="12" height="12" rx="2.5" fill="#39D353"><title>2026-12-02: 33 contribution(s)</title></rect>
 <text x="86" y="314" fill="#8B949E" font-size="11" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Peak day: Nov 29, 2026 (53 contributions)</text>
 <text x="796" y="314" fill="#8B949E" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Less</text>
 <rect x="804" y="304" width="11" height="11" rx="2" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
@@ -441,8 +441,8 @@
 <rect x="410.75" y="398" width="20" height="142" rx="3" fill="#39D353"/>
 <text x="420.75" y="393" fill="#E6EDF3" font-size="10" font-weight="600" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">170</text>
 <text x="420.75" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Nov</text>
-<rect x="443.583" y="501.576" width="20" height="38.4235" rx="3" fill="#26A641"/>
-<text x="453.583" y="496.576" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">46</text>
+<rect x="443.583" y="494.059" width="20" height="45.9412" rx="3" fill="#26A641"/>
+<text x="453.583" y="489.059" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">55</text>
 <text x="453.583" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec</text>
 <defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/><stop offset="100%" stop-color="#00E5FF" stop-opacity="0.0"/></linearGradient></defs>
 <rect x="510" y="344" width="458" height="240" rx="12" fill="#161B22" stroke="#30363D"/>
@@ -451,13 +451,13 @@
 <line x1="554" y1="540" x2="948" y2="540" stroke="#21262D" stroke-width="1"/>
 <text x="546" y="544" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">0</text>
 <line x1="554" y1="469" x2="948" y2="469" stroke="#21262D" stroke-width="1"/>
-<text x="546" y="473" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">56</text>
+<text x="546" y="473" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">60</text>
 <line x1="554" y1="398" x2="948" y2="398" stroke="#21262D" stroke-width="1"/>
-<text x="546" y="402" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">111</text>
-<path d="M 554.0,540.0 L 554.0,540.0 L 561.6,540.0 L 569.2,540.0 L 576.7,534.9 L 584.3,538.7 L 591.9,525.9 L 599.5,540.0 L 607.0,540.0 L 614.6,540.0 L 622.2,540.0 L 629.8,540.0 L 637.3,540.0 L 644.9,540.0 L 652.5,540.0 L 660.1,540.0 L 667.7,540.0 L 675.2,540.0 L 682.8,540.0 L 690.4,540.0 L 698.0,533.6 L 705.5,540.0 L 713.1,528.5 L 720.7,540.0 L 728.3,540.0 L 735.8,540.0 L 743.4,511.9 L 751.0,540.0 L 758.6,540.0 L 766.2,540.0 L 773.7,540.0 L 781.3,540.0 L 788.9,540.0 L 796.5,540.0 L 804.0,540.0 L 811.6,540.0 L 819.2,540.0 L 826.8,540.0 L 834.3,540.0 L 841.9,540.0 L 849.5,540.0 L 857.1,540.0 L 864.7,540.0 L 872.2,540.0 L 879.8,540.0 L 887.4,534.9 L 895.0,538.7 L 902.5,540.0 L 910.1,540.0 L 917.7,531.0 L 925.3,525.9 L 932.8,482.4 L 940.4,486.3 L 948.0,398.0 L 948.0,540.0 Z" fill="url(#trendFill)"/>
-<polyline fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="554.0,540.0 561.6,540.0 569.2,540.0 576.7,534.9 584.3,538.7 591.9,525.9 599.5,540.0 607.0,540.0 614.6,540.0 622.2,540.0 629.8,540.0 637.3,540.0 644.9,540.0 652.5,540.0 660.1,540.0 667.7,540.0 675.2,540.0 682.8,540.0 690.4,540.0 698.0,533.6 705.5,540.0 713.1,528.5 720.7,540.0 728.3,540.0 735.8,540.0 743.4,511.9 751.0,540.0 758.6,540.0 766.2,540.0 773.7,540.0 781.3,540.0 788.9,540.0 796.5,540.0 804.0,540.0 811.6,540.0 819.2,540.0 826.8,540.0 834.3,540.0 841.9,540.0 849.5,540.0 857.1,540.0 864.7,540.0 872.2,540.0 879.8,540.0 887.4,534.9 895.0,538.7 902.5,540.0 910.1,540.0 917.7,531.0 925.3,525.9 932.8,482.4 940.4,486.3 948.0,398.0"/>
+<text x="546" y="402" fill="#6E7681" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">120</text>
+<path d="M 554.0,540.0 L 554.0,540.0 L 561.6,540.0 L 569.2,540.0 L 576.7,535.3 L 584.3,538.8 L 591.9,527.0 L 599.5,540.0 L 607.0,540.0 L 614.6,540.0 L 622.2,540.0 L 629.8,540.0 L 637.3,540.0 L 644.9,540.0 L 652.5,540.0 L 660.1,540.0 L 667.7,540.0 L 675.2,540.0 L 682.8,540.0 L 690.4,540.0 L 698.0,534.1 L 705.5,540.0 L 713.1,529.4 L 720.7,540.0 L 728.3,540.0 L 735.8,540.0 L 743.4,514.0 L 751.0,540.0 L 758.6,540.0 L 766.2,540.0 L 773.7,540.0 L 781.3,540.0 L 788.9,540.0 L 796.5,540.0 L 804.0,540.0 L 811.6,540.0 L 819.2,540.0 L 826.8,540.0 L 834.3,540.0 L 841.9,540.0 L 849.5,540.0 L 857.1,540.0 L 864.7,540.0 L 872.2,540.0 L 879.8,540.0 L 887.4,535.3 L 895.0,538.8 L 902.5,540.0 L 910.1,540.0 L 917.7,531.7 L 925.3,527.0 L 932.8,486.8 L 940.4,490.3 L 948.0,398.0 L 948.0,540.0 Z" fill="url(#trendFill)"/>
+<polyline fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="554.0,540.0 561.6,540.0 569.2,540.0 576.7,535.3 584.3,538.8 591.9,527.0 599.5,540.0 607.0,540.0 614.6,540.0 622.2,540.0 629.8,540.0 637.3,540.0 644.9,540.0 652.5,540.0 660.1,540.0 667.7,540.0 675.2,540.0 682.8,540.0 690.4,540.0 698.0,534.1 705.5,540.0 713.1,529.4 720.7,540.0 728.3,540.0 735.8,540.0 743.4,514.0 751.0,540.0 758.6,540.0 766.2,540.0 773.7,540.0 781.3,540.0 788.9,540.0 796.5,540.0 804.0,540.0 811.6,540.0 819.2,540.0 826.8,540.0 834.3,540.0 841.9,540.0 849.5,540.0 857.1,540.0 864.7,540.0 872.2,540.0 879.8,540.0 887.4,535.3 895.0,538.8 902.5,540.0 910.1,540.0 917.7,531.7 925.3,527.0 932.8,486.8 940.4,490.3 948.0,398.0"/>
 <circle cx="948.0" cy="398.0" r="4" fill="#00E5FF" stroke="#0D1117" stroke-width="1.5"/>
-<text x="940" y="408" fill="#00E5FF" font-size="10" font-weight="600" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Peak: 111/wk (Nov 29)</text>
+<text x="940" y="408" fill="#00E5FF" font-size="10" font-weight="600" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Peak: 120/wk (Nov 29)</text>
 <text x="554" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec 2025</text>
 <text x="751" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Jun 2026</text>
 <text x="948" y="558" fill="#8B949E" font-size="10" font-weight="400" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Dec 2026</text>
