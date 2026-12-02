@@ -1,8 +1,25 @@
 
 
-# 👋 Hello, I'm Merawi Kelemework
 
-💻 Software Engineer | Full Stack Web Developer  
+<div align="center">
+
+<img src="./assets/merawi-neon-name.svg" width="100%" alt="Merawi Ayele - Animated Neon Name" />
+
+### <span>Software Engineer</span> · Full-Stack Web Developer
+
+**Building scalable solutions. Turning ideas into reality.**
+
+I develop practical software applications, design reliable backend systems,
+and create intuitive user experiences.
+
+[![GitHub](https://img.shields.io/badge/GitHub-merawi--hub-181717?style=for-the-badge&logo=github)](https://github.com/merawi-hub)
+[![Email](https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:merawikelemework5@gmail.com)
+[![Telegram](https://img.shields.io/badge/Telegram-Connect-2CA5E0?style=for-the-badge&logo=telegram)](https://t.me/sibuh0525)
+
+</div>
+
+---
+
 🧠 Passionate about solving real-world problems through clean and scalable software solutions  
 🌍 Open to full-time roles and impactful collaborations
 
