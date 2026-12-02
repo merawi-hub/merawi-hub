@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 240 84" role="img" aria-label="Instagram">
+  <defs>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA">
+        <animate attributeName="stop-color" values="#A78BFA;#00E5FF;#A78BFA" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#00E5FF">
+        <animate attributeName="stop-color" values="#00E5FF;#A78BFA;#00E5FF" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="232" height="76" rx="12" fill="#161B22"/>
+  <rect x="4" y="4" width="232" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="2" filter="url(#glow)">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.6s" begin="1.2s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="23" y="29" width="26" height="26" rx="7" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+  <circle cx="36" cy="42" r="6" fill="none" stroke="#A78BFA" stroke-width="2.2"/>
+  <circle cx="43.5" cy="34.5" r="1.5" fill="#A78BFA"/>
+  <text x="64" y="39" fill="#E6EDF3" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Instagram</text>
+  <text x="64" y="57" fill="#8B949E" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@sibuh05</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 240 84" role="img" aria-label="Telegram">
+  <defs>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#388BFD">
+        <animate attributeName="stop-color" values="#388BFD;#00E5FF;#388BFD" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#00E5FF">
+        <animate attributeName="stop-color" values="#00E5FF;#388BFD;#00E5FF" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <filter id="glow" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="232" height="76" rx="12" fill="#161B22"/>
+  <rect x="4" y="4" width="232" height="76" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="2" filter="url(#glow)">
+    <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.6s" begin="0.8s" repeatCount="indefinite"/>
+  </rect>
+  <path d="M50 28L20 40.5l9.5 3.3L44 33.5l-10.5 11 10.5 7.5L50 28z" fill="none" stroke="#388BFD" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="64" y="39" fill="#E6EDF3" font-size="16" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">Telegram</text>
+  <text x="64" y="57" fill="#8B949E" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@sibuh0525</text>
+</svg>

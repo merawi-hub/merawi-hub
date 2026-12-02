@@ -70,11 +70,27 @@ I am **Merawi Ayele**, a **Software Engineer** focused on designing and building
 
 ## Let's Connect
 
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/GitHub-161B22?style=flat-square&logo=github&logoColor=00E5FF)](https://github.com/merawi-hub)
-[![Email](https://img.shields.io/badge/Email-161B22?style=flat-square&logo=gmail&logoColor=00E5FF)](mailto:merawikelemework5@gmail.com)
-[![Telegram](https://img.shields.io/badge/Telegram-161B22?style=flat-square&logo=telegram&logoColor=00E5FF)](https://t.me/sibuh0525)
-[![Instagram](https://img.shields.io/badge/Instagram-161B22?style=flat-square&logo=instagram&logoColor=00E5FF)](https://instagram.com/sibuh05)
-
-</div>
+<table width="100%">
+  <tr>
+    <td width="25%" align="center">
+      <a href="https://github.com/merawi-hub">
+        <img src="./assets/social/github.svg" alt="GitHub" width="100%" />
+      </a>
+    </td>
+    <td width="25%" align="center">
+      <a href="mailto:merawikelemework5@gmail.com">
+        <img src="./assets/social/email.svg" alt="Email" width="100%" />
+      </a>
+    </td>
+    <td width="25%" align="center">
+      <a href="https://t.me/sibuh0525">
+        <img src="./assets/social/telegram.svg" alt="Telegram" width="100%" />
+      </a>
+    </td>
+    <td width="25%" align="center">
+      <a href="https://instagram.com/sibuh05">
+        <img src="./assets/social/instagram.svg" alt="Instagram" width="100%" />
+      </a>
+    </td>
+  </tr>
+</table>
