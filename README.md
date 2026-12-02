@@ -1,16 +1,16 @@
 
-
-
 <div align="center">
 
-<img src="./assets/merawi-neon-name.svg" width="100%" alt="Merawi Ayele - Animated Neon Name" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00E5FF&center=true&vCenter=true&width=850&height=80&lines=MERAWI+AYELE;SOFTWARE+ENGINEER;FULL-STACK+WEB+DEVELOPER;BACKEND+DEVELOPER;PROBLEM+SOLVER" alt="Merawi Ayele - Software Engineer - Full-Stack Web Developer" />
 
-### <span>Software Engineer</span> · Full-Stack Web Developer
+<br/>
 
 **Building scalable solutions. Turning ideas into reality.**
 
 I develop practical software applications, design reliable backend systems,
 and create intuitive user experiences.
+
+<br/>
 
 [![GitHub](https://img.shields.io/badge/GitHub-merawi--hub-181717?style=for-the-badge&logo=github)](https://github.com/merawi-hub)
 [![Email](https://img.shields.io/badge/Email-Contact%20Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:merawikelemework5@gmail.com)
@@ -20,10 +20,6 @@ and create intuitive user experiences.
 
 ---
 
-🧠 Passionate about solving real-world problems through clean and scalable software solutions  
-🌍 Open to full-time roles and impactful collaborations
-
----
 
 ## 💎 What I Bring to the Table
 
