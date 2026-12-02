@@ -326,7 +326,7 @@ def render_heatmap(metrics: DashboardMetrics) -> list[str]:
 
 
 def render_monthly_chart(metrics: DashboardMetrics) -> list[str]:
-    px, py, pw, ph = 32, 344, 458, 240
+    px, py, pw, ph = 32, 124, 458, 240
     parts = [
         f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" '
         f'fill="{PANEL_BG}" stroke="{BORDER}"/>',
@@ -415,7 +415,7 @@ def render_monthly_chart(metrics: DashboardMetrics) -> list[str]:
 
 
 def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
-    px, py, pw, ph = 510, 344, 458, 240
+    px, py, pw, ph = 510, 124, 458, 240
     parts = [
         '<defs>'
         '<linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">'
@@ -524,7 +524,7 @@ def render_trend_chart(metrics: DashboardMetrics) -> list[str]:
 
 
 def render_milestones(metrics: DashboardMetrics) -> list[str]:
-    px, py, pw, ph = 32, 600, 936, 96
+    px, py, pw, ph = 32, 380, 936, 96
     earned_count = sum(1 for m in MILESTONES if m in metrics.earned_milestones)
     next_target = next(
         (m for m in MILESTONES if m not in metrics.earned_milestones),
@@ -605,13 +605,12 @@ def render_milestones(metrics: DashboardMetrics) -> list[str]:
 def build_svg(metrics: DashboardMetrics) -> str:
     svg_lines = [
         '<svg xmlns="http://www.w3.org/2000/svg" '
-        'width="100%" viewBox="0 0 1000 720" role="img" '
+        'width="100%" viewBox="0 0 1000 500" role="img" '
         'aria-label="GitHub Activity Dashboard">',
         f'<title>GitHub Activity Dashboard - @{escape(metrics.username)}</title>',
-        f'<rect width="1000" height="720" rx="16" fill="{BACKGROUND}"/>',
+        f'<rect width="1000" height="500" rx="16" fill="{BACKGROUND}"/>',
     ]
     svg_lines.extend(render_header(metrics))
-    svg_lines.extend(render_heatmap(metrics))
     svg_lines.extend(render_monthly_chart(metrics))
     svg_lines.extend(render_trend_chart(metrics))
     svg_lines.extend(render_milestones(metrics))
