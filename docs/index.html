@@ -497,6 +497,60 @@
       max-width: 260px;
     }
 
+    .floating-back-wrap {
+      position: sticky;
+      top: 18px;
+      z-index: 1200;
+      align-self: flex-start;
+      margin-bottom: -4px;
+    }
+
+    .floating-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(13, 17, 23, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid #00e5ff;
+      color: #00e5ff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      animation: backBtnGlow 8s linear infinite;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .floating-back-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    @keyframes backBtnGlow {
+      0%, 100% {
+        color: #00e5ff;
+        border-color: #00e5ff;
+        box-shadow: 0 4px 20px rgba(0, 229, 255, 0.45), 0 0 36px rgba(0, 229, 255, 0.20);
+      }
+      25% {
+        color: #39d353;
+        border-color: #39d353;
+        box-shadow: 0 4px 20px rgba(57, 211, 83, 0.45), 0 0 36px rgba(57, 211, 83, 0.20);
+      }
+      50% {
+        color: #a78bfa;
+        border-color: #a78bfa;
+        box-shadow: 0 4px 20px rgba(167, 139, 250, 0.45), 0 0 36px rgba(167, 139, 250, 0.20);
+      }
+      75% {
+        color: #388bfd;
+        border-color: #388bfd;
+        box-shadow: 0 4px 20px rgba(56, 139, 253, 0.45), 0 0 36px rgba(56, 139, 253, 0.20);
+      }
+    }
+
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
@@ -504,6 +558,9 @@
 </head>
 <body>
   <div class="container">
+    <div class="floating-back-wrap">
+      <a class="floating-back-btn" href="https://github.com/merawi-hub">← Back to GitHub</a>
+    </div>
     <header>
       <div class="brand">
         <h1>GitHub Activity Analytics</h1>
