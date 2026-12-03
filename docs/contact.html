@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let's Connect · Merawi Ayele</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #05070a;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 860px;
+    }
+    .stage {
+      position: relative;
+      overflow: hidden;
+      background: #05070a;
+      border: 1px solid #161b22;
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.15s;
+    }
+    .light {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+    .cursor-orb {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1000;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.48) 45%, transparent 75%);
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.92), 0 0 90px rgba(255, 255, 255, 0.52);
+    }
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .header span {
+      font-size: 0.82rem;
+      color: #6e7681;
+    }
+    .grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      background: #05070a;
+      border: 1px solid #14181f;
+      transition: background 0.12s, border-color 0.12s, box-shadow 0.12s, transform 0.15s;
+    }
+    .sc-icon {
+      font-size: 1.4rem;
+      color: #1c212b;
+      transition: color 0.12s, text-shadow 0.12s;
+    }
+    .sc-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #1c212b;
+      transition: color 0.12s;
+    }
+    .sc-sub {
+      font-size: 0.76rem;
+      color: #14181f;
+      transition: color 0.12s;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="stage" id="connectStage">
+      <div class="light" id="connectLight"></div>
+      <div class="cursor-orb" id="connectCursor"></div>
+      <div class="header">
+        <h1>Let's Connect</h1>
+        <span>Move cursor into the box to enlighten the links</span>
+      </div>
+      <div class="grid" id="connectGrid"></div>
+    </section>
+  </div>
+
+  <script>
+    const stage = document.getElementById("connectStage");
+    const light = document.getElementById("connectLight");
+    const cursor = document.getElementById("connectCursor");
+    const grid = document.getElementById("connectGrid");
+
+    const SOCIALS = [
+      { name: "GitHub", sub: "@merawi-hub", href: "https://github.com/merawi-hub", color: "#00e5ff", icon: "⚡" },
+      { name: "Email", sub: "Send a message", href: "mailto:merawikelemework5@gmail.com", color: "#39d353", icon: "✉" },
+      { name: "Telegram", sub: "Direct chat", href: "https://t.me/sibuh05", color: "#388bfd", icon: "✈" },
+      { name: "Instagram", sub: "Follow updates", href: "https://instagram.com/merawi_kelemework", color: "#a78bfa", icon: "◎" },
+    ];
+
+    const cardEls = SOCIALS.map((s) => {
+      const a = document.createElement("a");
+      a.className = "card";
+      a.href = s.href;
+      a.target = s.href.startsWith("http") ? "_blank" : "_self";
+      a.rel = "noopener";
+      a.dataset.color = s.color;
+      a.innerHTML = `
+        <span class="sc-icon">${s.icon}</span>
+        <div>
+          <div class="sc-title">${s.name}</div>
+          <div class="sc-sub">${s.sub}</div>
+        </div>
+      `;
+      grid.appendChild(a);
+      return a;
+    });
+
+    function resetBlackMode() {
+      stage.style.cursor = "";
+      stage.style.borderColor = "#161b22";
+      light.style.opacity = "0";
+      cursor.style.opacity = "0";
+      cardEls.forEach((el) => {
+        el.style.background = "#05070a";
+        el.style.borderColor = "#14181f";
+        el.style.boxShadow = "none";
+        el.style.transform = "";
+        el.querySelector(".sc-icon").style.color = "#1c212b";
+        el.querySelector(".sc-icon").style.textShadow = "none";
+        el.querySelector(".sc-title").style.color = "#1c212b";
+        el.querySelector(".sc-sub").style.color = "#14181f";
+      });
+    }
+
+    stage.addEventListener("mousemove", (ev) => {
+      const rect = stage.getBoundingClientRect();
+      const lx = ev.clientX - rect.left;
+      const ly = ev.clientY - rect.top;
+
+      stage.style.cursor = "none";
+      stage.style.borderColor = "rgba(255,255,255,0.45)";
+      light.style.opacity = "1";
+      light.style.background = `radial-gradient(310px circle at ${lx}px ${ly}px, rgba(255,255,255,0.26), rgba(255,255,255,0.08) 45%, transparent 75%)`;
+
+      cursor.style.opacity = "1";
+      cursor.style.left = `${ev.clientX}px`;
+      cursor.style.top = `${ev.clientY}px`;
+
+      cardEls.forEach((el) => {
+        const cr = el.getBoundingClientRect();
+        const cx = cr.left + cr.width / 2;
+        const cy = cr.top + cr.height / 2;
+        const dist = Math.hypot(ev.clientX - cx, ev.clientY - cy);
+        const lit = Math.max(0.22, Math.min(1, 1 - dist / 350));
+        const c = el.dataset.color;
+
+        el.style.background = `rgba(22, 27, 34, ${(0.35 + lit * 0.65).toFixed(2)})`;
+        el.style.borderColor = lit > 0.65 ? c : `${c}66`;
+        el.style.boxShadow = lit > 0.65 ? `0 0 22px ${c}55` : `0 0 8px ${c}22`;
+        el.style.transform = lit > 0.78 ? "translateY(-2px)" : "";
+        el.querySelector(".sc-icon").style.color = c;
+        el.querySelector(".sc-icon").style.textShadow = `0 0 12px ${c}`;
+        el.querySelector(".sc-title").style.color = lit > 0.45 ? "#e6edf3" : "#8b949e";
+        el.querySelector(".sc-sub").style.color = lit > 0.45 ? "#8b949e" : "#484f58";
+      });
+    });
+
+    stage.addEventListener("mouseleave", resetBlackMode);
+  </script>
+</body>
+</html>

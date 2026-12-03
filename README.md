@@ -43,27 +43,8 @@
 
 ## Let's Connect
 
-<table width="100%">
-  <tr>
-    <td width="25%" align="center">
-      <a href="https://github.com/merawi-hub">
-        <img src="./assets/social/github.svg" alt="GitHub" width="100%" />
-      </a>
-    </td>
-    <td width="25%" align="center">
-      <a href="mailto:merawikelemework5@gmail.com">
-        <img src="./assets/social/email.svg" alt="Email" width="100%" />
-      </a>
-    </td>
-    <td width="25%" align="center">
-      <a href="https://t.me/sibuh05">
-        <img src="./assets/social/telegram.svg" alt="Telegram" width="100%" />
-      </a>
-    </td>
-    <td width="25%" align="center">
-      <a href="https://instagram.com/merawi_kelemework">
-        <img src="./assets/social/instagram.svg" alt="Instagram" width="100%" />
-      </a>
-    </td>
-  </tr>
-</table>
+<div align="center">
+  <a href="https://merawi-hub.github.io/merawi-hub/contact.html" title="Click here to contact me">
+    <img src="./assets/social/contact-cta.svg" alt="Click here to contact me" />
+  </a>
+</div>
