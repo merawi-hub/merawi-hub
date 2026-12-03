@@ -45,6 +45,6 @@
 
 <div align="center">
   <a href="https://merawi-hub.github.io/merawi-hub/contact.html" title="Click here to contact me">
-    <img src="./assets/social/contact-cta.svg" alt="Click here to contact me" />
+    <img src="./assets/social/contact-cta.svg" alt="Let's Connect — Click here to contact me" width="100%" />
   </a>
 </div>
