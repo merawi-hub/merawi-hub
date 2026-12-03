@@ -220,20 +220,44 @@
     .back-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: #c9d1d9;
+      gap: 8px;
+      color: #00e5ff;
       text-decoration: none;
-      font-size: 0.82rem;
-      padding: 7px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 11px 24px;
       border-radius: 999px;
-      border: 1px solid #30363d;
-      background: rgba(13, 17, 23, 0.8);
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+      border: 2px solid #00e5ff;
+      background: rgba(10, 14, 20, 0.92);
+      animation: cycleVertexGlow 8s linear infinite;
+      transition: transform 0.2s;
     }
     .back-link:hover {
-      border-color: #00e5ff;
-      color: #00e5ff;
-      transform: translateY(-2px);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    @keyframes cycleVertexGlow {
+      0%, 100% {
+        color: #00e5ff;
+        border-color: #00e5ff;
+        box-shadow: 0 0 18px rgba(0, 229, 255, 0.55), 0 0 38px rgba(0, 229, 255, 0.22);
+      }
+      25% {
+        color: #39d353;
+        border-color: #39d353;
+        box-shadow: 0 0 18px rgba(57, 211, 83, 0.55), 0 0 38px rgba(57, 211, 83, 0.22);
+      }
+      50% {
+        color: #a78bfa;
+        border-color: #a78bfa;
+        box-shadow: 0 0 18px rgba(167, 139, 250, 0.55), 0 0 38px rgba(167, 139, 250, 0.22);
+      }
+      75% {
+        color: #388bfd;
+        border-color: #388bfd;
+        box-shadow: 0 0 18px rgba(56, 139, 253, 0.55), 0 0 38px rgba(56, 139, 253, 0.22);
+      }
     }
   </style>
 </head>
@@ -259,7 +283,6 @@
       <div class="v-corner v-bl"></div>
       <div class="v-corner v-br"></div>
       <div class="light" id="connectLight"></div>
-      <div class="cursor-orb" id="connectCursor"></div>
       <div class="header">
         <h2>Let's Connect</h2>
         <span>Move your cursor into this box to enlighten the links</span>
@@ -272,6 +295,8 @@
       <a class="back-link" href="https://github.com/merawi-hub">← Back to GitHub Profile</a>
     </div>
   </div>
+
+  <div class="cursor-orb" id="connectCursor" style="z-index: 9999;"></div>
 
   <script>
     const stage = document.getElementById("connectStage");
@@ -387,6 +412,27 @@
         const farHalf = Math.max(240, Math.min(W, H) * 0.42);
 
         ctx.globalCompositeOperation = "lighter";
+
+        // 3D Backlight Aura behind the box matching the 4 vertex colors
+        const midX = (r.left + r.right) / 2;
+        const midY = (r.top + r.bottom) / 2;
+        const backGlows = [
+          [r.left + r.width * 0.22, midY - 10, "0, 229, 255", r.width * 0.42],
+          [r.right - r.width * 0.22, midY - 10, "57, 211, 83", r.width * 0.42],
+          [r.left + r.width * 0.22, r.bottom + 14, "56, 139, 253", r.width * 0.44],
+          [r.right - r.width * 0.22, r.bottom + 14, "167, 139, 250", r.width * 0.44],
+        ];
+        backGlows.forEach(([bx, by, rgb, rad], idx) => {
+          const bp = 0.82 + 0.18 * Math.sin(t * 1.1 + idx * 1.4);
+          const bg = ctx.createRadialGradient(bx, by, 10, bx, by, rad);
+          bg.addColorStop(0, `rgba(${rgb}, ${(0.26 * bp).toFixed(3)})`);
+          bg.addColorStop(0.55, `rgba(${rgb}, ${(0.09 * bp).toFixed(3)})`);
+          bg.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = bg;
+          ctx.beginPath();
+          ctx.ellipse(bx, by, rad, rad * 0.45, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
 
         vertices.forEach(([vx, vy, deg, rgb, phase]) => {
           const pulse = 0.85 + 0.15 * Math.sin(t + phase);
