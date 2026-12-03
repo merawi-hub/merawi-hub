@@ -40,8 +40,8 @@
   </rect>
 
   <!-- Big Animated "LET'S CONNECT" Title -->
-  <text x="480" y="62" text-anchor="middle" fill="url(#rainbowGrad)"
-        font-size="40" font-weight="800" letter-spacing="4" filter="url(#glow)"
+  <text x="480" y="64" text-anchor="middle" fill="url(#rainbowGrad)"
+        font-size="48" font-weight="800" letter-spacing="5" filter="url(#glow)"
         font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
     <animate attributeName="opacity" values="0.85;1;0.85" dur="2.8s" repeatCount="indefinite"/>
     LET'S CONNECT
