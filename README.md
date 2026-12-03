@@ -20,33 +20,9 @@
 
 ## Technical Expertise
 
-**Programming Languages**
-
-![PHP](https://img.shields.io/badge/PHP-161B22?style=flat-square&logo=php&logoColor=777BB4)
-![JavaScript](https://img.shields.io/badge/JavaScript-161B22?style=flat-square&logo=javascript&logoColor=F7DF1E)
-![Python](https://img.shields.io/badge/Python-161B22?style=flat-square&logo=python&logoColor=3776AB)
-
-**Frontend Development**
-
-![HTML5](https://img.shields.io/badge/HTML5-161B22?style=flat-square&logo=html5&logoColor=E34F26)
-![CSS3](https://img.shields.io/badge/CSS3-161B22?style=flat-square&logo=css3&logoColor=1572B6)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-161B22?style=flat-square&logo=tailwindcss&logoColor=06B6D4)
-![Vue.js](https://img.shields.io/badge/Vue.js-161B22?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
-
-**Backend Development**
-
-![Laravel](https://img.shields.io/badge/Laravel-161B22?style=flat-square&logo=laravel&logoColor=FF2D20)
-![RESTful APIs](https://img.shields.io/badge/RESTful_APIs-161B22?style=flat-square&logo=fastapi&logoColor=00E5FF)
-
-**Database Management**
-
-![MySQL](https://img.shields.io/badge/MySQL-161B22?style=flat-square&logo=mysql&logoColor=4479A1)
-
-**Development Tools**
-
-![Git](https://img.shields.io/badge/Git-161B22?style=flat-square&logo=git&logoColor=F05032)
-![GitHub](https://img.shields.io/badge/GitHub-161B22?style=flat-square&logo=github&logoColor=E6EDF3)
-![DBeaver](https://img.shields.io/badge/DBeaver-161B22?style=flat-square&logo=dbeaver&logoColor=382923)
+<div align="center">
+  <img src="./assets/tech-stack.svg" alt="Technical Expertise" width="100%" />
+</div>
 
 ---
 
