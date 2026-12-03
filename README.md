@@ -67,9 +67,3 @@
     </td>
   </tr>
 </table>
-
-<div align="center">
-  <a href="https://merawi-hub.github.io/merawi-hub/#connect-stage">
-    <strong>Experience Interactive "Let's Connect" Spotlight Mode →</strong>
-  </a>
-</div>
