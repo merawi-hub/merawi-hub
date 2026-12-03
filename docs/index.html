@@ -33,12 +33,22 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
       line-height: 1.5;
-      padding: 24px 16px 48px;
+      padding: 24px 20px 48px;
+    }
+
+    .page-shell {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      max-width: 1380px;
+      margin: 0 auto;
     }
 
     .container {
+      flex: 1 1 auto;
+      min-width: 0;
       max-width: 1120px;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -498,11 +508,10 @@
     }
 
     .floating-back-wrap {
+      flex: 0 0 auto;
       position: sticky;
-      top: 18px;
+      top: 20px;
       z-index: 1200;
-      align-self: flex-start;
-      margin-bottom: -4px;
     }
 
     .floating-back-btn {
@@ -551,17 +560,23 @@
       }
     }
 
+    @media (max-width: 1100px) {
+      .page-shell { flex-direction: column; align-items: stretch; }
+      .floating-back-wrap { align-self: flex-start; }
+    }
+
     @media (max-width: 640px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="page-shell">
     <div class="floating-back-wrap">
       <a class="floating-back-btn" href="https://github.com/merawi-hub">← Back to GitHub</a>
     </div>
-    <header>
+    <div class="container">
+      <header>
       <div class="brand">
         <h1>GitHub Activity Analytics</h1>
         <div class="meta" id="headerMeta">Loading live contribution data…</div>
@@ -707,6 +722,7 @@
       </div>
       <div id="connectGrid" style="position:relative; z-index:2; display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;"></div>
     </section>
+  </div>
   </div>
 
   <div id="tooltip"></div>
