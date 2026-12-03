@@ -14,13 +14,113 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 32px 20px;
+      overflow-x: hidden;
+      position: relative;
     }
+
+    /* Ambient floating background glows */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.14;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 380px; height: 380px; background: #00e5ff; top: -80px; left: -80px; }
+    .orb-2 { width: 340px; height: 340px; background: #a78bfa; bottom: -80px; right: -60px; animation-delay: -5s; }
+    .orb-3 { width: 260px; height: 260px; background: #39d353; top: 45%; left: 55%; opacity: 0.08; animation-delay: -9s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.12); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
     .wrap {
       width: 100%;
-      max-width: 860px;
+      max-width: 880px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: center;
     }
+
+    .welcome {
+      text-align: center;
+      max-width: 650px;
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    .welcome-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(22, 27, 34, 0.85);
+      border: 1px solid #30363d;
+      color: #00e5ff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+
+    .welcome-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #39d353;
+      box-shadow: 0 0 10px #39d353;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .welcome h1 {
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #00e5ff, #39d353, #a78bfa, #00e5ff);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 7s linear infinite;
+      margin-bottom: 12px;
+    }
+
+    .welcome p {
+      color: #8b949e;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
     .stage {
+      width: 100%;
       position: relative;
       overflow: hidden;
       background: #05070a;
@@ -28,6 +128,7 @@
       border-radius: 16px;
       padding: 28px;
       transition: border-color 0.15s;
+      animation: fadeUp 0.85s ease-out 0.12s both;
     }
     .light {
       position: absolute;
@@ -58,8 +159,8 @@
       gap: 12px;
       flex-wrap: wrap;
     }
-    .header h1 {
-      font-size: 1.25rem;
+    .header h2 {
+      font-size: 1.15rem;
       font-weight: 700;
     }
     .header span {
@@ -100,19 +201,72 @@
       color: #14181f;
       transition: color 0.12s;
     }
+
+    .footer-note {
+      text-align: center;
+      color: #6e7681;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      animation: fadeUp 0.95s ease-out 0.25s both;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #8b949e;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid #21262d;
+      background: rgba(22, 27, 34, 0.7);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .back-link:hover {
+      border-color: #00e5ff;
+      color: #00e5ff;
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
+  <div class="ambient">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
   <div class="wrap">
+    <div class="welcome">
+      <div class="welcome-pill">
+        <span class="welcome-dot"></span>
+        <span>Welcome · Open to Opportunities &amp; Collaboration</span>
+      </div>
+      <h1>Feel Free to Reach Out</h1>
+      <p>
+        Thanks for stopping by! Whether you have an exciting project in mind, a technical question,
+        a collaboration idea, or simply want to say hello — I'd love to hear from you.
+      </p>
+    </div>
+
     <section class="stage" id="connectStage">
       <div class="light" id="connectLight"></div>
       <div class="cursor-orb" id="connectCursor"></div>
       <div class="header">
-        <h1>Let's Connect</h1>
-        <span>Move cursor into the box to enlighten the links</span>
+        <h2>Let's Connect</h2>
+        <span>Move your cursor into this box to enlighten the links</span>
       </div>
       <div class="grid" id="connectGrid"></div>
     </section>
+
+    <div class="footer-note">
+      <span>Based in Addis Ababa, Ethiopia (UTC+3) · Always happy to connect</span>
+      <a class="back-link" href="https://github.com/merawi-hub">← Back to GitHub Profile</a>
+    </div>
   </div>
 
   <script>
