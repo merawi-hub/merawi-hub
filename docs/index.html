@@ -729,7 +729,7 @@
 
   <script>
     const RAW_URL = "https://raw.githubusercontent.com/merawi-hub/merawi-hub/main/data/streak-history.json";
-    const LOCAL_URL = "../data/streak-history.json";
+    const LOCAL_URL = "./data/streak-history.json";
     const MILESTONES = [7, 30, 60, 90, 180, 365];
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -835,10 +835,13 @@
     async function loadLiveData() {
       const bust = `t=${Date.now()}`;
       for (const base of [LOCAL_URL, RAW_URL]) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 8000);
         try {
-          const res = await fetch(`${base}?${bust}`, { cache: "no-store" });
+          const res = await fetch(`${base}?${bust}`, { cache: "no-store", signal: controller.signal });
           if (res.ok) return await res.json();
         } catch (_) { /* try next source */ }
+        finally { clearTimeout(timer); }
       }
       throw new Error("Could not fetch streak-history.json");
     }
