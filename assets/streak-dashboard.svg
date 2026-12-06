@@ -3,7 +3,7 @@
 <rect width="1000" height="500" rx="16" fill="#0D1117"/>
 <defs><filter id="streakGlow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <text x="32" y="52" fill="#E6EDF3" font-size="22" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">GitHub Activity Dashboard</text>
-<text x="32" y="74" fill="#8B949E" font-size="12" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@merawi-hub · Dec 7, 2025 – Dec 6, 2026 · 42 active days · Africa/Addis_Ababa</text>
+<text x="32" y="74" fill="#8B949E" font-size="12" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@merawi-hub · Dec 8, 2025 – Dec 7, 2026 · 42 active days · Africa/Addis_Ababa</text>
 <rect x="500" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
 <text x="514" y="52" fill="#8B949E" font-size="10" font-weight="600" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">TOTAL (365D)</text>
 <text x="514" y="78" fill="#39D353" font-size="20" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">365</text>
