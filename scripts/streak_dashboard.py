@@ -31,22 +31,22 @@ AMBER = "#F59E0B"
 BAR_GREEN = "#26A641"
 
 STREAK_TIERS = [
-    (365, "Legend 365+", CYAN, 8.0),
-    (180, "Ruby 180+", RED, 7.0),
-    (120, "Gold 120+", AMBER, 6.0),
-    (90, "Amethyst 90+", PURPLE, 5.0),
-    (60, "Sapphire 60+", BLUE, 4.0),
-    (30, "Emerald 30+", GREEN, 3.0),
-    (0, "Starter", CYAN, 2.0),
+    (365, "Legend 365+", "#00E5FF", "#FEF08A", 8.0),
+    (180, "Ruby 180+", "#F85149", "#FCA5A5", 7.0),
+    (120, "Gold 120+", "#F59E0B", "#FEF08A", 6.0),
+    (90, "Amethyst 90+", "#A78BFA", "#E9D5FF", 5.0),
+    (60, "Sapphire 60+", "#00E5FF", "#BAE6FD", 4.0),
+    (30, "Blaze 30+", "#FF2E93", "#FFB3D9", 3.5),
+    (0, "Spark", "#FF7A00", "#FFD000", 2.0),
 ]
 
 
-def get_streak_tier(days: int) -> tuple[str, str, float]:
-    """Return (tier_label, hex_color, glow_std) scaling every 30 days."""
-    for threshold, label, color, glow in STREAK_TIERS:
+def get_streak_tier(days: int) -> tuple[str, str, str, float]:
+    """Return (tier_label, outer_color, inner_color, glow_std) scaling every 30 days."""
+    for threshold, label, outer_c, inner_c, glow in STREAK_TIERS:
         if days >= threshold:
-            return label, color, glow
-    return "Starter", CYAN, 2.0
+            return label, outer_c, inner_c, glow
+    return "Spark", "#FF7A00", "#FFD000", 2.0
 
 LEVELS = [
     CELL_EMPTY_BG,
@@ -223,7 +223,7 @@ def render_header(metrics: DashboardMetrics) -> list[str]:
         f"{metrics.active_days} active days · {metrics.timezone}"
     )
 
-    tier_name, tier_color, tier_glow = get_streak_tier(metrics.current_streak)
+    tier_name, tier_color, tier_inner, tier_glow = get_streak_tier(metrics.current_streak)
     tier_idx = min(6, metrics.current_streak // 30)
     parts = [
         '<defs>'
@@ -280,8 +280,18 @@ def render_header(metrics: DashboardMetrics) -> list[str]:
                 f'</rect>'
             )
             parts.extend([
-                svg_text(kx + 12, ky + 20, label, fill=color, size=10, weight="700"),
-                svg_text(kx + 12, ky + 49, value, fill=color, size=val_size, weight="800"),
+                svg_text(kx + 12, ky + 19, label, fill=color, size=10, weight="700"),
+                svg_text(kx + 12, ky + 48, value, fill=color, size=val_size, weight="800"),
+                # TikTok-style Animated Evolving Flame Badge on right side of card
+                f'<g transform="translate({kx + 124}, {ky + 32}) scale({0.78 + min(0.28, tier_idx * 0.08):.2f})">',
+                f'  <g>',
+                f'    <animateTransform attributeName="transform" type="scale" values="1;1.09;0.97;1" dur="1.8s" repeatCount="indefinite"/>',
+                f'    <path d="M0,-18 C6,-11 13,-4 12,6 C11,14 6,18 0,18 C-7,18 -13,13 -12,5 C-11,-3 -5,-8 -2,-12 C-1,-14 0,-16 0,-18 Z" '
+                f'fill="{color}" filter="url(#streakGlow)"/>',
+                f'    <path d="M0,-7 C4,-2 7,2 6,8 C5,13 3,15 0,15 C-4,15 -7,12 -6,7 C-5,2 -2,-2 0,-7 Z" '
+                f'fill="{tier_inner}"/>',
+                f'  </g>',
+                f'</g>',
             ])
         else:
             parts.extend([

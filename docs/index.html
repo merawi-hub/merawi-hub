@@ -605,11 +605,21 @@
         <div class="kpi-value c-green" id="kpiTotal">0</div>
         <div class="kpi-sub" id="kpiActiveDays">—</div>
       </div>
-      <div class="kpi streak-kpi" id="streakCard">
+      <div class="kpi streak-kpi" id="streakCard" style="position:relative;">
         <div class="kpi-label">
-          Current Streak <span class="streak-tier-pill" id="streakTierBadge">Starter</span>
+          Current Streak <span class="streak-tier-pill" id="streakTierBadge">Spark</span>
         </div>
-        <div class="kpi-value" id="kpiCurrent" style="color: var(--tier-color)">0</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div class="kpi-value" id="kpiCurrent" style="color: var(--tier-color)">0</div>
+          <svg id="streakFlameSvg" width="38" height="44" viewBox="-16 -20 32 40" style="overflow:visible; flex-shrink:0; transition:transform 0.35s;">
+            <path id="flameOuter" d="M0,-18 C6,-11 13,-4 12,6 C11,14 6,18 0,18 C-7,18 -13,13 -12,5 C-11,-3 -5,-8 -2,-12 C-1,-14 0,-16 0,-18 Z" fill="#ff7a00" style="filter:drop-shadow(0 0 8px #ff7a00);">
+              <animateTransform attributeName="transform" type="scale" values="1;1.09;0.97;1" dur="1.8s" repeatCount="indefinite"/>
+            </path>
+            <path id="flameInner" d="M0,-7 C4,-2 7,2 6,8 C5,13 3,15 0,15 C-4,15 -7,12 -6,7 C-5,2 -2,-2 0,-7 Z" fill="#ffd000">
+              <animateTransform attributeName="transform" type="scale" values="1;1.06;0.95;1" dur="1.4s" repeatCount="indefinite"/>
+            </path>
+          </svg>
+        </div>
         <div class="kpi-sub" id="kpiLastContrib">—</div>
         <div class="streak-progress">
           <div class="streak-progress-fill" id="streakProgressFill"></div>
@@ -782,13 +792,13 @@
     }
 
     const STREAK_TIERS = [
-      { min: 365, name: "Legend 365+", color: "#00e5ff", glow: "24px" },
-      { min: 180, name: "Ruby 180+", color: "#f85149", glow: "22px" },
-      { min: 120, name: "Gold 120+", color: "#f59e0b", glow: "20px" },
-      { min: 90, name: "Amethyst 90+", color: "#a78bfa", glow: "18px" },
-      { min: 60, name: "Sapphire 60+", color: "#388bfd", glow: "16px" },
-      { min: 30, name: "Emerald 30+", color: "#39d353", glow: "14px" },
-      { min: 0, name: "Starter", color: "#00e5ff", glow: "10px" },
+      { min: 365, name: "Legend 365+", color: "#00e5ff", inner: "#fef08a", glow: "24px" },
+      { min: 180, name: "Ruby 180+", color: "#f85149", inner: "#fca5a5", glow: "22px" },
+      { min: 120, name: "Gold 120+", color: "#f59e0b", inner: "#fef08a", glow: "20px" },
+      { min: 90, name: "Amethyst 90+", color: "#a78bfa", inner: "#e9d5ff", glow: "18px" },
+      { min: 60, name: "Sapphire 60+", color: "#00e5ff", inner: "#bae6fd", glow: "16px" },
+      { min: 30, name: "Blaze 30+", color: "#ff2e93", inner: "#ffb3d9", glow: "16px" },
+      { min: 0, name: "Spark", color: "#ff7a00", inner: "#ffd000", glow: "10px" },
     ];
 
     function getStreakTier(days) {
@@ -959,6 +969,13 @@
       streakCard.style.padding = `${16 + tierIdx * 2}px ${18 + tierIdx * 2}px`;
       const kpiCurrentEl = document.getElementById("kpiCurrent");
       kpiCurrentEl.style.fontSize = `${1.65 + Math.min(0.75, tierIdx * 0.18)}rem`;
+      const flameOuter = document.getElementById("flameOuter");
+      const flameInner = document.getElementById("flameInner");
+      const flameSvg = document.getElementById("streakFlameSvg");
+      flameOuter.setAttribute("fill", tier.color);
+      flameOuter.style.filter = `drop-shadow(0 0 ${8 + tierIdx * 3}px ${tier.color})`;
+      flameInner.setAttribute("fill", tier.inner);
+      flameSvg.style.transform = `scale(${(0.95 + Math.min(0.45, tierIdx * 0.14)).toFixed(2)})`;
       document.getElementById("streakTierBadge").textContent = tier.name;
       const next30 = (Math.floor(streak / 30) + 1) * 30;
       const intoTier = streak % 30;
