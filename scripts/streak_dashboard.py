@@ -224,16 +224,37 @@ def render_header(metrics: DashboardMetrics) -> list[str]:
     )
 
     tier_name, tier_color, tier_glow = get_streak_tier(metrics.current_streak)
+    tier_idx = min(6, metrics.current_streak // 30)
     parts = [
         '<defs>'
-        f'<filter id="streakGlow" x="-25%" y="-25%" width="150%" height="150%">'
-        f'<feGaussianBlur stdDeviation="{tier_glow:g}" result="blur"/>'
+        f'<filter id="streakGlow" x="-30%" y="-30%" width="160%" height="160%">'
+        f'<feGaussianBlur stdDeviation="{tier_glow + tier_idx * 0.8:g}" result="blur"/>'
         '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
         '</filter>'
         '</defs>',
-        svg_text(32, 52, "GitHub Activity Dashboard", size=22, weight="700"),
-        svg_text(32, 74, subtitle, fill=MUTED, size=12),
+        svg_text(32, 50, "GitHub Activity Dashboard", size=22, weight="700"),
+        svg_text(32, 72, subtitle, fill=MUTED, size=12),
     ]
+
+    if metrics.current_streak >= 30 and metrics.current_streak % 30 == 0:
+        cycle_msg = f"30-DAY CYCLE COMPLETE · {tier_name.upper()} UNLOCKED"
+        parts.extend([
+            f'<rect x="32" y="80" width="356" height="22" rx="11" '
+            f'fill="{tier_color}" fill-opacity="0.16" stroke="{tier_color}" '
+            f'stroke-width="1.3" filter="url(#streakGlow)">'
+            f'<animate attributeName="stroke-opacity" values="0.6;1;0.6" '
+            f'dur="1.8s" repeatCount="indefinite"/>'
+            f'</rect>',
+            svg_text(
+                210,
+                95,
+                cycle_msg,
+                fill=tier_color,
+                size=10,
+                weight="700",
+                anchor="middle",
+            ),
+        ])
 
     kpis = [
         ("TOTAL (365D)", f"{metrics.total_365:,}", GREEN, False),
@@ -244,23 +265,31 @@ def render_header(metrics: DashboardMetrics) -> list[str]:
         kx = 500 + idx * 160
         ky = 30
         if is_glow:
+            # Grow badge size, border, and font every 30-day cycle
+            pad_x = min(6, tier_idx * 2)
+            pad_y = min(5, tier_idx * 2)
+            sw = 1.6 + tier_idx * 0.35
+            val_size = 20 + min(6, tier_idx * 2)
             parts.append(
-                f'<rect x="{kx}" y="{ky}" width="148" height="62" rx="8" '
-                f'fill="{PANEL_BG}" stroke="{color}" stroke-width="1.5" '
+                f'<rect x="{kx - pad_x}" y="{ky - pad_y}" '
+                f'width="{148 + pad_x * 2}" height="{62 + pad_y * 2}" rx="10" '
+                f'fill="{PANEL_BG}" stroke="{color}" stroke-width="{sw:g}" '
                 f'filter="url(#streakGlow)">'
                 f'<animate attributeName="stroke-opacity" values="0.55;1;0.55" '
-                f'dur="2.4s" repeatCount="indefinite"/>'
+                f'dur="2.0s" repeatCount="indefinite"/>'
                 f'</rect>'
             )
+            parts.extend([
+                svg_text(kx + 12, ky + 20, label, fill=color, size=10, weight="700"),
+                svg_text(kx + 12, ky + 49, value, fill=color, size=val_size, weight="800"),
+            ])
         else:
-            parts.append(
+            parts.extend([
                 f'<rect x="{kx}" y="{ky}" width="148" height="62" rx="8" '
-                f'fill="{PANEL_BG}" stroke="{BORDER}"/>'
-            )
-        parts.extend([
-            svg_text(kx + 14, ky + 22, label, fill=color if is_glow else MUTED, size=10, weight="600"),
-            svg_text(kx + 14, ky + 48, value, fill=color, size=20, weight="700"),
-        ])
+                f'fill="{PANEL_BG}" stroke="{BORDER}"/>',
+                svg_text(kx + 14, ky + 22, label, fill=MUTED, size=10, weight="600"),
+                svg_text(kx + 14, ky + 48, value, fill=color, size=20, weight="700"),
+            ])
 
     parts.append(
         f'<line x1="32" y1="108" x2="968" y2="108" stroke="{BORDER}" '

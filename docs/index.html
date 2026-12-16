@@ -591,6 +591,14 @@
       </div>
     </header>
 
+    <div id="streakCelebration" style="display:none; position:fixed; bottom:24px; right:24px; z-index:2000; max-width:340px; padding:16px 20px; border-radius:14px; background:rgba(13,17,23,0.96); border:2px solid #39d353; box-shadow:0 0 32px rgba(57,211,83,0.5); color:#e6edf3; animation:fadeUp 0.5s ease-out;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <strong id="celebTitle" style="color:#39d353; font-size:0.98rem;">30-Day Streak Cycle Complete!</strong>
+        <button id="celebClose" type="button" style="background:none; border:none; color:#8b949e; cursor:pointer; font-size:1.1rem;">✕</button>
+      </div>
+      <div id="celebBody" style="font-size:0.84rem; color:#c9d1d9; margin-top:6px;"></div>
+    </div>
+
     <section class="kpis">
       <div class="kpi">
         <div class="kpi-label">Total (365 Days)</div>
@@ -943,14 +951,29 @@
 
       const streak = data.current_streak || 0;
       const tier = getStreakTier(streak);
+      const tierIdx = Math.min(6, Math.floor(streak / 30));
       const streakCard = document.getElementById("streakCard");
       streakCard.style.setProperty("--tier-color", tier.color);
       streakCard.style.setProperty("--tier-glow", tier.glow);
+      streakCard.style.borderWidth = `${1.5 + tierIdx * 0.5}px`;
+      streakCard.style.padding = `${16 + tierIdx * 2}px ${18 + tierIdx * 2}px`;
+      const kpiCurrentEl = document.getElementById("kpiCurrent");
+      kpiCurrentEl.style.fontSize = `${1.65 + Math.min(0.75, tierIdx * 0.18)}rem`;
       document.getElementById("streakTierBadge").textContent = tier.name;
       const next30 = (Math.floor(streak / 30) + 1) * 30;
       const intoTier = streak % 30;
       const pct30 = streak > 0 && intoTier === 0 ? 100 : Math.round((intoTier / 30) * 100);
       document.getElementById("streakProgressFill").style.width = `${pct30}%`;
+
+      if (streak >= 30 && streak % 30 === 0 && !appState.celebDismissed) {
+        const celeb = document.getElementById("streakCelebration");
+        celeb.style.display = "block";
+        celeb.style.borderColor = tier.color;
+        celeb.style.boxShadow = `0 0 34px ${tier.color}88`;
+        document.getElementById("celebTitle").style.color = tier.color;
+        document.getElementById("celebTitle").textContent = `🎉 ${streak}-Day Streak Cycle Unlocked!`;
+        document.getElementById("celebBody").textContent = `You reached ${tier.name} tier. Keep the momentum going!`;
+      }
 
       animateCounter(document.getElementById("kpiTotal"), total365);
       document.getElementById("kpiActiveDays").textContent = `${activeDays} active days`;
@@ -1238,6 +1261,10 @@
     }
 
     document.getElementById("refreshBtn").addEventListener("click", refresh);
+    document.getElementById("celebClose").addEventListener("click", () => {
+      appState.celebDismissed = true;
+      document.getElementById("streakCelebration").style.display = "none";
+    });
     document.getElementById("monthFilter").addEventListener("change", (e) => {
       appState.selectedMonth = e.target.value;
       refresh();
