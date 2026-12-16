@@ -833,22 +833,35 @@
       return cmds.join(" ");
     }
 
+    async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function loadLiveData() {
       const bust = `t=${Date.now()}`;
-      let baseData = null;
-      for (const base of [LOCAL_URL, RAW_URL]) {
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
-        try {
-          const res = await fetch(`${base}?${bust}`, { cache: "no-store", signal: controller.signal });
-          if (res.ok) {
-            baseData = await res.json();
-            break;
-          }
-        } catch (_) { /* try next source */ }
-        finally { clearTimeout(timer); }
+      const [localData, rawData] = await Promise.all([
+        fetchJsonWithTimeout(`${LOCAL_URL}?${bust}`),
+        fetchJsonWithTimeout(`${RAW_URL}?${bust}`),
+      ]);
+
+      const candidates = [localData, rawData].filter(Boolean);
+      if (candidates.length === 0) {
+        throw new Error("Could not fetch streak-history.json");
       }
-      if (!baseData) throw new Error("Could not fetch streak-history.json");
+
+      // Always pick whichever source has the newest last_updated timestamp
+      candidates.sort((a, b) => (Date.parse(b.last_updated || 0) || 0) - (Date.parse(a.last_updated || 0) || 0));
+      const baseData = candidates[0];
 
       // Overlay real-time public GitHub events created after baseData.last_updated
       try {
