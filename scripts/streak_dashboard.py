@@ -237,7 +237,7 @@ def render_header(metrics: DashboardMetrics) -> list[str]:
     ]
 
     if metrics.current_streak >= 30 and metrics.current_streak % 30 == 0:
-        cycle_msg = f"30-DAY CYCLE COMPLETE · {tier_name.upper()} UNLOCKED"
+        cycle_msg = f"{metrics.current_streak}-DAY CYCLE COMPLETE · {tier_name.upper()} UNLOCKED"
         parts.extend([
             f'<rect x="32" y="80" width="356" height="22" rx="11" '
             f'fill="{tier_color}" fill-opacity="0.16" stroke="{tier_color}" '
