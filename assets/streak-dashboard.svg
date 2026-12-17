@@ -3,7 +3,7 @@
 <rect width="1000" height="500" rx="16" fill="#0D1117"/>
 <defs><filter id="streakGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4.3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
 <text x="32" y="50" fill="#E6EDF3" font-size="22" font-weight="700" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">GitHub Activity Dashboard</text>
-<text x="32" y="72" fill="#8B949E" font-size="12" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@merawi-hub · Dec 18, 2025 – Dec 17, 2026 · 53 active days · Africa/Addis_Ababa</text>
+<text x="32" y="72" fill="#8B949E" font-size="12" font-weight="400" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">@merawi-hub · Dec 19, 2025 – Dec 18, 2026 · 53 active days · Africa/Addis_Ababa</text>
 <rect x="32" y="80" width="356" height="22" rx="11" fill="#FF2E93" fill-opacity="0.16" stroke="#FF2E93" stroke-width="1.3" filter="url(#streakGlow)"><animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="1.8s" repeatCount="indefinite"/></rect>
 <text x="210" y="95" fill="#FF2E93" font-size="10" font-weight="700" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">30-DAY CYCLE COMPLETE · BLAZE 30+ UNLOCKED</text>
 <rect x="500" y="30" width="148" height="62" rx="8" fill="#161B22" stroke="#30363D"/>
