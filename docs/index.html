@@ -749,6 +749,8 @@
     const RAW_URL = "https://raw.githubusercontent.com/merawi-hub/merawi-hub/main/data/streak-history.json";
     const LOCAL_URL = "./data/streak-history.json";
     const EVENTS_URL = "https://api.github.com/users/merawi-hub/events/public?per_page=100";
+    // Optional Cloudflare Worker URL for 100% real-time private+public GraphQL sync:
+    const REALTIME_API_URL = new URLSearchParams(window.location.search).get("api") || "";
     const MILESTONES = [7, 30, 60, 90, 180, 365];
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -770,17 +772,27 @@
     }
 
     function animateCounter(el, target, suffix = "") {
-      const start = 0;
-      const duration = 650;
+      if (el._animId) cancelAnimationFrame(el._animId);
+      const start = Number(el.dataset.lastVal ?? 0);
+      if (start === target) {
+        el.textContent = `${target.toLocaleString()}${suffix}`;
+        return;
+      }
+      const duration = 550;
       const t0 = performance.now();
       function frame(now) {
         const p = Math.min(1, (now - t0) / duration);
         const eased = 1 - Math.pow(1 - p, 3);
-        const val = Math.round(start + (target - start) * eased);
+        const val = p >= 1 ? target : Math.round(start + (target - start) * eased);
         el.textContent = `${val.toLocaleString()}${suffix}`;
-        if (p < 1) requestAnimationFrame(frame);
+        if (p < 1) {
+          el._animId = requestAnimationFrame(frame);
+        } else {
+          el._animId = null;
+          el.dataset.lastVal = String(target);
+        }
       }
-      requestAnimationFrame(frame);
+      el._animId = requestAnimationFrame(frame);
     }
 
     function levelForCount(c) {
@@ -867,6 +879,10 @@
 
     async function loadLiveData() {
       const bust = `t=${Date.now()}`;
+      if (REALTIME_API_URL) {
+        const rt = await fetchJsonWithTimeout(`${REALTIME_API_URL}${REALTIME_API_URL.includes("?") ? "&" : "?"}${bust}`, 10000);
+        if (rt && rt.daily_contributions) return rt;
+      }
       const [localData, rawData] = await Promise.all([
         fetchJsonWithTimeout(`${LOCAL_URL}?${bust}`),
         fetchJsonWithTimeout(`${RAW_URL}?${bust}`),
